@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -8,7 +9,9 @@
   <!-- Google Fonts redondeadas, gorditas y de cuento -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap"
+    rel="stylesheet">
 
   <style>
     :root {
@@ -47,7 +50,8 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
       min-height: 100%;
@@ -83,8 +87,17 @@
     }
 
     @keyframes twinkle {
-      0%, 100% { opacity: 0.45; transform: scale(0.85); }
-      50% { opacity: 1; transform: scale(1.2); }
+
+      0%,
+      100% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.2);
+      }
     }
 
     /* Dunas y caravana animada al pie */
@@ -108,8 +121,13 @@
     }
 
     @keyframes caravanWalk {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(calc(100vw + 540px)); }
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(calc(100vw + 540px));
+      }
     }
 
     /* Guirnalda superior musical */
@@ -154,14 +172,20 @@
       transition: filter 0.15s, transform 0.15s;
     }
 
-    .bulb-btn:hover, .bulb-btn:active {
+    .bulb-btn:hover,
+    .bulb-btn:active {
       filter: brightness(1.3) drop-shadow(0 0 12px #fff3a1);
       transform: scale(1.2) rotate(8deg);
     }
 
     @keyframes bulbSway {
-      0% { transform: rotate(-6deg); }
-      100% { transform: rotate(6deg); }
+      0% {
+        transform: rotate(-6deg);
+      }
+
+      100% {
+        transform: rotate(6deg);
+      }
     }
 
     /* Botón flotante de sonido */
@@ -180,7 +204,7 @@
       font-family: var(--font-ui);
       font-weight: 700;
       font-size: 1rem;
-      box-shadow: 0 5px 0 var(--star-yellow-dark), 0 8px 18px rgba(0,0,0,0.25);
+      box-shadow: 0 5px 0 var(--star-yellow-dark), 0 8px 18px rgba(0, 0, 0, 0.25);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -215,7 +239,7 @@
       padding: 10px 18px;
       margin: 6px auto 18px;
       max-width: 780px;
-      box-shadow: 0 7px 0 var(--wood-dark), 0 12px 24px rgba(0,0,0,0.25);
+      box-shadow: 0 7px 0 var(--wood-dark), 0 12px 24px rgba(0, 0, 0, 0.25);
       display: none;
     }
 
@@ -248,7 +272,7 @@
       width: 0%;
       background: linear-gradient(90deg, var(--berry), var(--star-yellow), var(--emerald));
       border-radius: 999px;
-      transition: width 0.45s cubic-bezier(.34,1.56,.64,1);
+      transition: width 0.45s cubic-bezier(.34, 1.56, .64, 1);
     }
 
     .path-camel {
@@ -256,10 +280,10 @@
       top: -6px;
       left: 0%;
       transform: translateX(-50%);
-      transition: left 0.5s cubic-bezier(.34,1.56,.64,1);
+      transition: left 0.5s cubic-bezier(.34, 1.56, .64, 1);
       z-index: 4;
       pointer-events: none;
-      filter: drop-shadow(0 3px 2px rgba(0,0,0,0.2));
+      filter: drop-shadow(0 3px 2px rgba(0, 0, 0, 0.2));
     }
 
     .path-dot {
@@ -296,7 +320,7 @@
     /* Pantallas tipo página de cuento */
     .screen {
       display: none;
-      animation: pagePop 0.45s cubic-bezier(.22,1.25,.36,1) both;
+      animation: pagePop 0.45s cubic-bezier(.22, 1.25, .36, 1) both;
     }
 
     .screen.active {
@@ -304,8 +328,15 @@
     }
 
     @keyframes pagePop {
-      0% { opacity: 0; transform: translateY(18px) scale(0.97); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(0.97);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     /* Tarjeta de cuento pergamino */
@@ -356,58 +387,88 @@
       text-decoration: none;
     }
 
-    .toy-btn:hover { filter: brightness(1.06); }
-    .toy-btn:active { transform: translateY(5px); }
+    .toy-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    .toy-btn:active {
+      transform: translateY(5px);
+    }
 
     .btn-red {
       background: var(--candy-red);
       color: #fff;
-      box-shadow: 0 6px 0 var(--candy-red-dark), 0 10px 18px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 0 var(--candy-red-dark), 0 10px 18px rgba(0, 0, 0, 0.2);
     }
-    .btn-red:active { box-shadow: 0 1px 0 var(--candy-red-dark); }
+
+    .btn-red:active {
+      box-shadow: 0 1px 0 var(--candy-red-dark);
+    }
 
     .btn-green {
       background: var(--emerald);
       color: #fff;
-      box-shadow: 0 6px 0 var(--emerald-dark), 0 10px 18px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 0 var(--emerald-dark), 0 10px 18px rgba(0, 0, 0, 0.2);
     }
-    .btn-green:active { box-shadow: 0 1px 0 var(--emerald-dark); }
+
+    .btn-green:active {
+      box-shadow: 0 1px 0 var(--emerald-dark);
+    }
 
     .btn-yellow {
       background: var(--star-yellow);
       color: var(--ink);
-      box-shadow: 0 6px 0 var(--star-yellow-dark), 0 10px 18px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 0 var(--star-yellow-dark), 0 10px 18px rgba(0, 0, 0, 0.2);
     }
-    .btn-yellow:active { box-shadow: 0 1px 0 var(--star-yellow-dark); }
+
+    .btn-yellow:active {
+      box-shadow: 0 1px 0 var(--star-yellow-dark);
+    }
 
     .btn-berry {
       background: var(--berry);
       color: #fff;
-      box-shadow: 0 6px 0 var(--berry-dark), 0 10px 18px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 0 var(--berry-dark), 0 10px 18px rgba(0, 0, 0, 0.2);
     }
-    .btn-berry:active { box-shadow: 0 1px 0 var(--berry-dark); }
+
+    .btn-berry:active {
+      box-shadow: 0 1px 0 var(--berry-dark);
+    }
 
     .btn-sky {
       background: var(--sky-bright);
       color: #fff;
-      box-shadow: 0 6px 0 var(--sky-bright-dark), 0 10px 18px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 0 var(--sky-bright-dark), 0 10px 18px rgba(0, 0, 0, 0.2);
     }
-    .btn-sky:active { box-shadow: 0 1px 0 var(--sky-bright-dark); }
+
+    .btn-sky:active {
+      box-shadow: 0 1px 0 var(--sky-bright-dark);
+    }
 
     .btn-purple {
       background: var(--royal-purple);
       color: #fff;
-      box-shadow: 0 6px 0 var(--royal-purple-dark), 0 10px 18px rgba(0,0,0,0.2);
+      box-shadow: 0 6px 0 var(--royal-purple-dark), 0 10px 18px rgba(0, 0, 0, 0.2);
     }
-    .btn-purple:active { box-shadow: 0 1px 0 var(--royal-purple-dark); }
+
+    .btn-purple:active {
+      box-shadow: 0 1px 0 var(--royal-purple-dark);
+    }
 
     .btn-pulse {
       animation: btnPulse 1.9s ease-in-out infinite;
     }
 
     @keyframes btnPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.055); }
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.055);
+      }
     }
 
     .nav-footer {
@@ -435,6 +496,7 @@
       box-shadow: 0 4px 0 var(--sky-bright-dark);
       cursor: pointer;
     }
+
     .listen-chip:active {
       transform: translateY(3px);
       box-shadow: 0 1px 0 var(--sky-bright-dark);
@@ -454,11 +516,21 @@
       transition: transform 0.2s;
       animation: floatGentle 3.2s ease-in-out infinite;
     }
-    .hero-star-btn:hover { transform: scale(1.12) rotate(8deg); }
+
+    .hero-star-btn:hover {
+      transform: scale(1.12) rotate(8deg);
+    }
 
     @keyframes floatGentle {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-9px); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-9px);
+      }
     }
 
     .hero-kings-row {
@@ -474,9 +546,17 @@
       animation: kingBob var(--b, 2.8s) ease-in-out infinite;
       cursor: pointer;
     }
+
     @keyframes kingBob {
-      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
-      50% { transform: translateY(-7px) rotate(1.5deg); }
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-1.5deg);
+      }
+
+      50% {
+        transform: translateY(-7px) rotate(1.5deg);
+      }
     }
 
     .countdown-banner {
@@ -499,7 +579,7 @@
       font-size: clamp(2.4rem, 7vw, 4.3rem);
       line-height: 1.02;
       color: #fff3b0;
-      text-shadow: 0 5px 0 #c4305c, 0 10px 22px rgba(0,0,0,0.45);
+      text-shadow: 0 5px 0 #c4305c, 0 10px 22px rgba(0, 0, 0, 0.45);
       margin: 4px 0 8px;
     }
 
@@ -507,7 +587,7 @@
       color: #fff;
       font-size: clamp(1.1rem, 2.7vw, 1.4rem);
       font-weight: 600;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
       margin: 0 auto 20px;
       max-width: 620px;
     }
@@ -548,6 +628,7 @@
       box-shadow: inset 0 4px 0 rgba(156, 90, 43, 0.14);
       outline: none;
     }
+
     .wood-input:focus {
       border-color: var(--berry);
       box-shadow: 0 0 0 4px rgba(255, 92, 138, 0.28);
@@ -571,9 +652,10 @@
       font-weight: 700;
       color: #fff;
       cursor: pointer;
-      box-shadow: 0 5px 0 rgba(0,0,0,0.22);
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.22);
       transition: transform 0.15s;
     }
+
     .age-pill.selected {
       transform: scale(1.18) rotate(-4deg);
       outline: 4px solid var(--star-yellow);
@@ -603,6 +685,7 @@
       box-shadow: 0 5px 0 #e0c89f;
       transition: transform 0.16s, border-color 0.16s;
     }
+
     .pet-card.selected {
       border-color: var(--berry);
       background: #fff0f5;
@@ -631,25 +714,36 @@
       font-family: var(--font-ui);
       color: var(--ink);
       box-shadow: 0 7px 0 #ddc59d;
-      transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), border-color 0.2s;
+      transition: transform 0.2s cubic-bezier(.34, 1.56, .64, 1), border-color 0.2s;
     }
+
     .king-choice strong {
       font-family: var(--font-story);
       font-size: 1.5rem;
       color: var(--candy-red);
     }
+
     .king-choice.selected {
       border-color: var(--star-yellow);
       background: #fff9db;
       transform: translateY(-6px) scale(1.04);
       box-shadow: 0 10px 0 var(--star-yellow-dark);
     }
+
     .king-choice.selected svg {
       animation: kingJump 0.6s ease;
     }
+
     @keyframes kingJump {
-      0%, 100% { transform: translateY(0); }
-      45% { transform: translateY(-14px) scale(1.08); }
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      45% {
+        transform: translateY(-14px) scale(1.08);
+      }
     }
 
     /* Paso 3: Medallas y Superpoderes */
@@ -659,6 +753,7 @@
       gap: 14px;
       margin-bottom: 20px;
     }
+
     .medal-btn {
       background: #fff;
       border: 5px solid #f0dfc0;
@@ -676,6 +771,7 @@
       align-items: center;
       gap: 6px;
     }
+
     .medal-btn.selected {
       border-color: var(--emerald);
       background: #ebfff5;
@@ -689,6 +785,7 @@
       gap: 10px;
       justify-content: center;
     }
+
     .power-patch {
       min-height: 52px;
       padding: 10px 18px;
@@ -702,6 +799,7 @@
       cursor: pointer;
       transition: transform 0.15s, background 0.15s;
     }
+
     .power-patch.selected {
       border-style: solid;
       border-color: #fff;
@@ -738,16 +836,24 @@
       font-weight: 700;
       font-size: 1rem;
       border: 3px solid #fff;
-      box-shadow: 0 4px 0 rgba(0,0,0,0.2);
-      animation: tagDrop 0.3s cubic-bezier(.34,1.56,.64,1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+      animation: tagDrop 0.3s cubic-bezier(.34, 1.56, .64, 1);
     }
+
     @keyframes tagDrop {
-      0% { transform: scale(0.4) translateY(-16px); opacity: 0; }
-      100% { transform: scale(1) translateY(0); opacity: 1; }
+      0% {
+        transform: scale(0.4) translateY(-16px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: scale(1) translateY(0);
+        opacity: 1;
+      }
     }
 
     .gift-tag button {
-      background: rgba(255,255,255,0.28);
+      background: rgba(255, 255, 255, 0.28);
       border: none;
       color: #fff;
       font-weight: 700;
@@ -783,7 +889,11 @@
       box-shadow: 0 5px 0 #dfc79e;
       transition: transform 0.14s;
     }
-    .toy-item-btn:hover { transform: translateY(-3px); }
+
+    .toy-item-btn:hover {
+      transform: translateY(-3px);
+    }
+
     .toy-item-btn.added {
       background: #e6fffa;
       border-color: var(--emerald);
@@ -811,7 +921,7 @@
       justify-content: center;
       gap: 14px;
       margin-bottom: 18px;
-      box-shadow: inset 0 -10px 0 rgba(0,0,0,0.18);
+      box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.18);
     }
 
     .treat-grid {
@@ -836,6 +946,7 @@
       color: var(--ink);
       box-shadow: 0 5px 0 #dfc79e;
     }
+
     .treat-btn.selected {
       background: #fff9db;
       border-color: var(--star-yellow);
@@ -851,6 +962,7 @@
       justify-content: center;
       margin-bottom: 14px;
     }
+
     .theme-pill {
       min-height: 46px;
       padding: 8px 16px;
@@ -860,8 +972,9 @@
       font-weight: 700;
       font-size: 0.96rem;
       cursor: pointer;
-      box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
     }
+
     .theme-pill.active {
       outline: 4px solid var(--star-yellow);
       transform: scale(1.06);
@@ -894,16 +1007,19 @@
       color: #462b14;
       border-color: #f4c45f;
     }
+
     .letter-sheet.theme-caramelo {
       background: linear-gradient(180deg, #fff5f7 0%, #ffe0ec 100%);
       color: #5b1d34;
       border-color: #ff5c8a;
     }
+
     .letter-sheet.theme-nieve {
       background: linear-gradient(180deg, #f2fbff 0%, #d8f3ff 100%);
       color: #163b5c;
       border-color: #38bdf8;
     }
+
     .letter-sheet.theme-bosque {
       background: linear-gradient(180deg, #f4fff7 0%, #dcfbe6 100%);
       color: #144d35;
@@ -915,7 +1031,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      border-bottom: 4px dashed rgba(0,0,0,0.14);
+      border-bottom: 4px dashed rgba(0, 0, 0, 0.14);
       padding-bottom: 12px;
       margin-bottom: 14px;
     }
@@ -936,7 +1052,7 @@
     }
 
     .letter-badge {
-      background: rgba(255,255,255,0.85);
+      background: rgba(255, 255, 255, 0.85);
       border: 2px solid var(--emerald);
       color: var(--emerald-dark);
       font-family: var(--font-ui);
@@ -954,7 +1070,7 @@
     }
 
     .letter-wish-card {
-      background: rgba(255,255,255,0.92);
+      background: rgba(255, 255, 255, 0.92);
       border: 3px solid var(--star-yellow);
       border-radius: 16px;
       padding: 8px 12px;
@@ -977,9 +1093,9 @@
     /* Pizarra mágica de firma */
     .sign-pad-wrap {
       margin-top: 14px;
-      border: 4px dashed rgba(0,0,0,0.22);
+      border: 4px dashed rgba(0, 0, 0, 0.22);
       border-radius: 20px;
-      background: rgba(255,255,255,0.92);
+      background: rgba(255, 255, 255, 0.92);
       padding: 8px;
       position: relative;
       z-index: 4;
@@ -1009,8 +1125,9 @@
       border-radius: 50%;
       border: 3px solid #fff;
       cursor: pointer;
-      box-shadow: 0 3px 0 rgba(0,0,0,0.25);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
     }
+
     .crayon-btn.active {
       outline: 3px solid #1e293b;
       transform: scale(1.16);
@@ -1031,11 +1148,13 @@
       touch-action: none;
       user-select: none;
       transform-origin: center;
-      filter: drop-shadow(0 4px 5px rgba(0,0,0,0.22));
+      filter: drop-shadow(0 4px 5px rgba(0, 0, 0, 0.22));
     }
+
     .placed-sticker:active {
       cursor: grabbing;
     }
+
     .placed-sticker .remove-st {
       position: absolute;
       top: -8px;
@@ -1055,7 +1174,7 @@
     }
 
     .sticker-tray {
-      background: rgba(255,255,255,0.88);
+      background: rgba(255, 255, 255, 0.88);
       border: 4px solid #f0dfc0;
       border-radius: 22px;
       padding: 12px;
@@ -1083,7 +1202,10 @@
       padding: 6px;
       transition: transform 0.14s;
     }
-    .sticker-pick:hover { transform: scale(1.14) rotate(5deg); }
+
+    .sticker-pick:hover {
+      transform: scale(1.14) rotate(5deg);
+    }
 
     /* Animación teatral de envío al Buzón Real */
     #sendOverlay {
@@ -1099,14 +1221,16 @@
       color: #fff;
       padding: 20px;
     }
+
     #sendOverlay.active {
       display: flex;
     }
 
     .flying-envelope {
       position: relative;
-      transition: transform 1.4s cubic-bezier(.34,1.25,.5,1), opacity 1.4s ease;
+      transition: transform 1.4s cubic-bezier(.34, 1.25, .5, 1), opacity 1.4s ease;
     }
+
     .flying-envelope.fly {
       transform: translate(18vw, -55vh) scale(0.28) rotate(22deg);
       opacity: 0;
@@ -1120,7 +1244,7 @@
       padding: clamp(20px, 4vw, 36px);
       text-align: center;
       position: relative;
-      box-shadow: 0 12px 0 var(--star-yellow-dark), 0 18px 34px rgba(0,0,0,0.3);
+      box-shadow: 0 12px 0 var(--star-yellow-dark), 0 18px 34px rgba(0, 0, 0, 0.3);
     }
 
     .cert-code {
@@ -1160,9 +1284,15 @@
       left: 38%;
       animation: mapJourney 8s ease-in-out infinite alternate;
     }
+
     @keyframes mapJourney {
-      0% { left: 12%; }
-      100% { left: 72%; }
+      0% {
+        left: 12%;
+      }
+
+      100% {
+        left: 72%;
+      }
     }
 
     /* Confeti Canvas */
@@ -1182,9 +1312,10 @@
       width: 100%;
       background: var(--parchment);
       color: var(--ink);
-      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
       overflow: hidden;
     }
+
     dialog.magic-dialog::backdrop {
       background: rgba(16, 26, 66, 0.78);
       backdrop-filter: blur(4px);
@@ -1224,6 +1355,7 @@
       overflow: hidden;
       border: 3px solid #fff;
     }
+
     .rainbow-fill {
       height: 100%;
       width: 0%;
@@ -1247,9 +1379,10 @@
       box-shadow: 0 6px 0 var(--candy-red-dark);
       z-index: 110;
       opacity: 0;
-      transition: all 0.28s cubic-bezier(.34,1.56,.64,1);
+      transition: all 0.28s cubic-bezier(.34, 1.56, .64, 1);
       pointer-events: none;
     }
+
     #magicToast.show {
       opacity: 1;
       transform: translateX(-50%) translateY(0);
@@ -1260,9 +1393,10 @@
       text-align: center;
       margin-top: 22px;
     }
+
     .parents-link {
-      background: rgba(255,255,255,0.18);
-      border: 2px solid rgba(255,255,255,0.45);
+      background: rgba(255, 255, 255, 0.18);
+      border: 2px solid rgba(255, 255, 255, 0.45);
       color: #fff9eb;
       padding: 8px 16px;
       border-radius: 999px;
@@ -1274,7 +1408,10 @@
 
     /* Accesibilidad: menos movimiento */
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
@@ -1287,41 +1424,58 @@
         size: A4;
         margin: 10mm;
       }
+
       body {
         background: #fff !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      #sky-layer, .desert-floor, .garland-wrap, .sound-fab, .star-path-nav,
-      .no-print, #sendOverlay, #confettiCanvas, #magicToast, dialog {
+
+      #sky-layer,
+      .desert-floor,
+      .garland-wrap,
+      .sound-fab,
+      .star-path-nav,
+      .no-print,
+      #sendOverlay,
+      #confettiCanvas,
+      #magicToast,
+      dialog {
         display: none !important;
       }
+
       .app-shell {
         padding: 0 !important;
         max-width: 100% !important;
       }
+
       body.print-letter .screen:not(#screen-6),
-      body.print-letter #screen-6 > .story-card > *:not(.letter-stage) {
+      body.print-letter #screen-6>.story-card>*:not(.letter-stage) {
         display: none !important;
       }
+
       body.print-letter .story-card {
         border: none !important;
         box-shadow: none !important;
         padding: 0 !important;
         background: transparent !important;
       }
+
       body.print-letter .letter-sheet {
         max-width: 100% !important;
         min-height: 270mm !important;
         box-shadow: none !important;
         margin: 0 !important;
       }
+
       body.print-letter .remove-st {
         display: none !important;
       }
+
       body.print-cert .screen:not(#screen-7) {
         display: none !important;
       }
+
       body.print-cert .cert-card {
         box-shadow: none !important;
         margin: 0 auto !important;
@@ -1329,6 +1483,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- Cielo nocturno interactivo -->
@@ -1357,7 +1512,8 @@
   <main class="app-shell">
 
     <!-- Camino de Estrellas (Progreso) -->
-    <nav id="starPathNav" class="star-path-nav no-print" aria-label="Camino de estrellas de tu carta" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+    <nav id="starPathNav" class="star-path-nav no-print" aria-label="Camino de estrellas de tu carta" role="progressbar"
+      aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
       <div class="star-path-track" id="starPathTrack">
         <div class="star-path-line">
           <div class="star-path-fill" id="starPathFill"></div>
@@ -1375,12 +1531,14 @@
     <!-- ========== PANTALLA 0: PORTADA MÁGICA ========== -->
     <section id="screen-0" class="screen active">
       <div class="hero-stage">
-        <button type="button" id="heroStarBtn" class="hero-star-btn" aria-label="Toca la Estrella de Belén para hacer magia">
+        <button type="button" id="heroStarBtn" class="hero-star-btn"
+          aria-label="Toca la Estrella de Belén para hacer magia">
           <span id="heroStarSlot"></span>
         </button>
 
         <h1 class="hero-title">El Taller Mágico de los Reyes Magos</h1>
-        <p class="hero-sub">Un cuento lleno de estrellas, dibujos y pegatinas para escribir tu carta a Melchor, Gaspar y Baltasar.</p>
+        <p class="hero-sub">Un cuento lleno de estrellas, dibujos y pegatinas para escribir tu carta a Melchor, Gaspar y
+          Baltasar.</p>
 
         <div id="countdownBanner" class="countdown-banner" aria-live="polite">
           <span>✨</span>
@@ -1390,7 +1548,8 @@
         <div class="hero-kings-row" id="heroKingsRow"></div>
 
         <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:10px;">
-          <button type="button" id="btnStartStory" class="toy-btn btn-red btn-pulse" style="font-size:clamp(1.2rem,3vw,1.5rem); padding:16px 34px; min-height:68px;">
+          <button type="button" id="btnStartStory" class="toy-btn btn-red btn-pulse"
+            style="font-size:clamp(1.2rem,3vw,1.5rem); padding:16px 34px; min-height:68px;">
             ¡EMPEZAR MI CARTA MÁGICA!
           </button>
           <button type="button" id="btnOpenGame" class="toy-btn btn-yellow">
@@ -1409,9 +1568,11 @@
     <!-- ========== PASO 1: ¿CÓMO TE LLAMAS? ========== -->
     <section id="screen-1" class="screen">
       <article class="story-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
           <h2 class="story-title" style="margin:0;">1. ¿Cómo te llamas?</h2>
-          <button type="button" class="listen-chip" data-speak="¡Hola peque! Soy el Paje Real. Escribe tu nombre, dime cuántos años tienes y elige el amiguito que te acompañará en la carta.">
+          <button type="button" class="listen-chip"
+            data-speak="¡Hola peque! Soy el Paje Real. Escribe tu nombre, dime cuántos años tienes y elige el amiguito que te acompañará en la carta.">
             Escuchar
           </button>
         </div>
@@ -1424,23 +1585,31 @@
         </div>
 
         <fieldset style="border:none; padding:0; margin:0 0 18px;">
-          <legend style="font-weight:700; font-size:1.15rem; margin-bottom:6px; color:var(--wood-dark);">Tu nombre</legend>
-          <input id="inputName" class="wood-input" type="text" maxlength="28" placeholder="Escribe tu nombre aquí..." autocomplete="given-name">
+          <legend style="font-weight:700; font-size:1.15rem; margin-bottom:6px; color:var(--wood-dark);">Tu nombre
+          </legend>
+          <input id="inputName" class="wood-input" type="text" maxlength="28" placeholder="Escribe tu nombre aquí..."
+            autocomplete="given-name">
         </fieldset>
 
         <fieldset style="border:none; padding:0; margin:0 0 18px;">
-          <legend style="font-weight:700; font-size:1.15rem; margin-bottom:6px; color:var(--wood-dark); text-align:center;">¿Cuántos años tienes?</legend>
+          <legend
+            style="font-weight:700; font-size:1.15rem; margin-bottom:6px; color:var(--wood-dark); text-align:center;">
+            ¿Cuántos años tienes?</legend>
           <div class="age-grid" id="ageGrid"></div>
         </fieldset>
 
         <fieldset style="border:none; padding:0; margin:0 0 18px;">
-          <legend style="font-weight:700; font-size:1.15rem; margin-bottom:6px; color:var(--wood-dark); text-align:center;">Elige tu amiguito mágico</legend>
+          <legend
+            style="font-weight:700; font-size:1.15rem; margin-bottom:6px; color:var(--wood-dark); text-align:center;">
+            Elige tu amiguito mágico</legend>
           <div class="pet-grid" id="petGrid"></div>
         </fieldset>
 
         <fieldset style="border:none; padding:0; margin:0;">
-          <legend style="font-weight:700; font-size:1.05rem; margin-bottom:6px; color:var(--wood-dark);">¿Dónde vives? (para no perdernos con el trineo... ¡digo, con los camellos!)</legend>
-          <input id="inputCity" class="wood-input" type="text" maxlength="40" placeholder="Tu pueblo o ciudad (opcional)">
+          <legend style="font-weight:700; font-size:1.05rem; margin-bottom:6px; color:var(--wood-dark);">¿Dónde vives?
+            (para no perdernos con el trineo... ¡digo, con los camellos!)</legend>
+          <input id="inputCity" class="wood-input" type="text" maxlength="40"
+            placeholder="Tu pueblo o ciudad (opcional)">
         </fieldset>
 
         <div class="nav-footer">
@@ -1453,9 +1622,11 @@
     <!-- ========== PASO 2: ¿QUIÉN ES TU REY FAVORITO? ========== -->
     <section id="screen-2" class="screen">
       <article class="story-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
           <h2 class="story-title" style="margin:0;">2. ¿Quién es tu Rey favorito?</h2>
-          <button type="button" class="listen-chip" data-speak="Toca al Rey Mago al que quieres escribir tu carta: Melchor, Gaspar, Baltasar, o a los tres juntos.">
+          <button type="button" class="listen-chip"
+            data-speak="Toca al Rey Mago al que quieres escribir tu carta: Melchor, Gaspar, Baltasar, o a los tres juntos.">
             Escuchar
           </button>
         </div>
@@ -1463,7 +1634,8 @@
 
         <div class="kings-grid" id="kingsChoiceGrid"></div>
 
-        <div class="speech-bubble" id="kingGreetingBubble" style="margin:14px auto 0; text-align:center; max-width:600px;">
+        <div class="speech-bubble" id="kingGreetingBubble"
+          style="margin:14px auto 0; text-align:center; max-width:600px;">
           ¡Elige a un Rey Mago o a los tres juntos!
         </div>
 
@@ -1477,9 +1649,11 @@
     <!-- ========== PASO 3: ¿CÓMO TE HAS PORTADO? ========== -->
     <section id="screen-3" class="screen">
       <article class="story-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
           <h2 class="story-title" style="margin:0;">3. ¿Cómo te has portado?</h2>
-          <button type="button" class="listen-chip" data-speak="Elige tu medalla de este año y toca los súper poderes que has tenido.">
+          <button type="button" class="listen-chip"
+            data-speak="Elige tu medalla de este año y toca los súper poderes que has tenido.">
             Escuchar
           </button>
         </div>
@@ -1487,7 +1661,8 @@
 
         <div class="medal-grid" id="medalGrid"></div>
 
-        <h3 style="text-align:center; font-family:var(--font-story); font-size:1.75rem; color:var(--royal-purple); margin:12px 0 10px;">
+        <h3
+          style="text-align:center; font-family:var(--font-story); font-size:1.75rem; color:var(--royal-purple); margin:12px 0 10px;">
           Mis Súper Poderes de este año
         </h3>
         <div class="powers-grid" id="powersGrid"></div>
@@ -1502,17 +1677,22 @@
     <!-- ========== PASO 4: TUS DESEOS MÁGICOS ========== -->
     <section id="screen-4" class="screen">
       <article class="story-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
           <h2 class="story-title" style="margin:0;">4. Tus Deseos Mágicos</h2>
-          <button type="button" class="listen-chip" data-speak="Toca los juguetes que quieras guardar en el Saco Mágico de los Reyes, hasta seis deseos. También puedes escribir o decir tu deseo con tu voz.">
+          <button type="button" class="listen-chip"
+            data-speak="Toca los juguetes que quieras guardar en el Saco Mágico de los Reyes, hasta seis deseos. También puedes escribir o decir tu deseo con tu voz.">
             Escuchar
           </button>
         </div>
 
         <div class="sack-bar">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <div
+            style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
             <strong style="font-size:1.15rem; color:var(--berry-dark);">Saco Mágico de los Reyes</strong>
-            <span id="wishCountLabel" style="background:#fff; border:3px solid var(--star-yellow); border-radius:999px; padding:4px 12px; font-weight:700;">0 / 6 deseos</span>
+            <span id="wishCountLabel"
+              style="background:#fff; border:3px solid var(--star-yellow); border-radius:999px; padding:4px 12px; font-weight:700;">0
+              / 6 deseos</span>
           </div>
           <div class="gift-tags-wrap" id="giftTagsWrap">
             <span style="color:#8b6d5c; font-weight:600;">Toca los juguetes de abajo para meterlos en el saco...</span>
@@ -1522,9 +1702,11 @@
         <div class="toy-catalog" id="toyCatalog"></div>
 
         <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px;">
-          <input id="customWishInput" class="wood-input" style="flex:1; min-width:220px;" type="text" maxlength="46" placeholder="O escribe tu deseo especial...">
+          <input id="customWishInput" class="wood-input" style="flex:1; min-width:220px;" type="text" maxlength="46"
+            placeholder="O escribe tu deseo especial...">
           <button type="button" id="btnAddCustomWish" class="toy-btn btn-berry">Añadir</button>
-          <button type="button" id="btnVoiceWish" class="toy-btn btn-sky" style="display:none;" aria-label="Decir mi deseo con el micrófono">
+          <button type="button" id="btnVoiceWish" class="toy-btn btn-sky" style="display:none;"
+            aria-label="Decir mi deseo con el micrófono">
             Dilo con tu voz
           </button>
         </div>
@@ -1534,7 +1716,8 @@
             Un deseo con amor para los demás
           </h3>
           <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;" id="heartQuickWrap"></div>
-          <input id="heartWishInput" class="wood-input" type="text" maxlength="80" placeholder="Escribe un deseo bonito para tu familia o el mundo...">
+          <input id="heartWishInput" class="wood-input" type="text" maxlength="80"
+            placeholder="Escribe un deseo bonito para tu familia o el mundo...">
         </div>
 
         <div class="nav-footer">
@@ -1547,16 +1730,19 @@
     <!-- ========== PASO 5: LA NOCHE DEL 5 DE ENERO ========== -->
     <section id="screen-5" class="screen">
       <article class="story-card">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+        <div
+          style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
           <h2 class="story-title" style="margin:0;">5. La Noche del 5 de Enero</h2>
-          <button type="button" class="listen-chip" data-speak="Elige las cosas ricas que dejarás junto a tus zapatos para los Reyes Magos y sus camellos.">
+          <button type="button" class="listen-chip"
+            data-speak="Elige las cosas ricas que dejarás junto a tus zapatos para los Reyes Magos y sus camellos.">
             Escuchar
           </button>
         </div>
         <p class="story-subtitle">Toca lo que dejarás preparado sobre la alfombra navideña</p>
 
         <div class="night-scene" id="nightScene" aria-live="polite">
-          <span style="color:#fff9eb; font-weight:700; font-size:1.15rem;">Toca abajo para llenar la alfombra mágica</span>
+          <span style="color:#fff9eb; font-weight:700; font-size:1.15rem;">Toca abajo para llenar la alfombra
+            mágica</span>
         </div>
 
         <div class="treat-grid" id="treatGrid"></div>
@@ -1585,7 +1771,8 @@
             <div class="letter-header">
               <div>
                 <h3 class="letter-heading" id="letterHeading">Queridos Reyes Magos</h3>
-                <div style="font-family:var(--font-ui); font-weight:700; font-size:0.95rem; opacity:0.8;" id="letterDateLine"></div>
+                <div style="font-family:var(--font-ui); font-weight:700; font-size:0.95rem; opacity:0.8;"
+                  id="letterDateLine"></div>
               </div>
               <div id="letterKingPortrait" style="flex-shrink:0;"></div>
             </div>
@@ -1604,11 +1791,13 @@
             <div id="letterTreatsLine" style="margin:8px 0 6px; font-weight:700;"></div>
 
             <div class="sign-pad-wrap">
-              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+              <div
+                style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
                 <span style="font-family:var(--font-ui); font-weight:700; font-size:0.95rem; color:var(--wood-dark);">
                   Mi firma o dibujo mágico:
                 </span>
-                <button type="button" id="btnClearSign" class="no-print" style="background:#f1f5f9; border:2px solid #cbd5e1; border-radius:999px; padding:4px 12px; font-family:var(--font-ui); font-weight:700; cursor:pointer;">
+                <button type="button" id="btnClearSign" class="no-print"
+                  style="background:#f1f5f9; border:2px solid #cbd5e1; border-radius:999px; padding:4px 12px; font-family:var(--font-ui); font-weight:700; cursor:pointer;">
                   Limpiar
                 </button>
               </div>
@@ -1631,7 +1820,8 @@
           <button type="button" id="btnReadLetter" class="toy-btn btn-sky">Escuchar mi carta</button>
           <button type="button" id="btnPrintLetter" class="toy-btn btn-purple">Imprimir carta (A4)</button>
           <button type="button" id="btnDownloadLetterPng" class="toy-btn btn-yellow">Guardar foto (PNG)</button>
-          <button type="button" id="btnSendLetter" class="toy-btn btn-red btn-pulse" style="font-size:1.25rem; padding:14px 30px;">
+          <button type="button" id="btnSendLetter" class="toy-btn btn-red btn-pulse"
+            style="font-size:1.25rem; padding:14px 30px;">
             ¡SELLAR Y ENVIAR A ORIENTE!
           </button>
         </div>
@@ -1654,7 +1844,8 @@
         <p style="font-size:1.08rem; max-width:560px; margin:8px auto;" id="certDescLine"></p>
 
         <div class="map-bar no-print">
-          <div style="display:flex; justify-content:space-between; font-weight:700; color:#fff; text-shadow:0 2px 4px rgba(0,0,0,0.35);">
+          <div
+            style="display:flex; justify-content:space-between; font-weight:700; color:#fff; text-shadow:0 2px 4px rgba(0,0,0,0.35);">
             <span>Oriente</span>
             <span id="mapDestLabel">Tu casa</span>
           </div>
@@ -1678,15 +1869,16 @@
   <!-- Escena de Dunas y Caravana al pie -->
   <div class="desert-floor no-print" aria-hidden="true">
     <svg viewBox="0 0 1440 160" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%;">
-      <path d="M0,70 C240,120 420,20 720,75 C1020,130 1200,35 1440,65 L1440,160 L0,160 Z" fill="#eb9448"/>
-      <path d="M0,105 C320,65 560,140 880,95 C1140,60 1300,115 1440,95 L1440,160 L0,160 Z" fill="#d87a35"/>
+      <path d="M0,70 C240,120 420,20 720,75 C1020,130 1200,35 1440,65 L1440,160 L0,160 Z" fill="#eb9448" />
+      <path d="M0,105 C320,65 560,140 880,95 C1140,60 1300,115 1440,95 L1440,160 L0,160 Z" fill="#d87a35" />
     </svg>
     <div class="caravan-track" id="footerCaravan"></div>
   </div>
 
   <!-- Overlay teatral de envío al Buzón Real -->
   <div id="sendOverlay" aria-live="polite">
-    <h2 id="sendStatusText" style="font-family:var(--font-story); font-size:clamp(1.8rem,5vw,3rem); margin:0 0 18px; color:#fff3b0;">
+    <h2 id="sendStatusText"
+      style="font-family:var(--font-story); font-size:clamp(1.8rem,5vw,3rem); margin:0 0 18px; color:#fff3b0;">
       Estampando el Sello Real...
     </h2>
     <div id="flyingEnvelope" class="flying-envelope"></div>
@@ -1697,14 +1889,18 @@
   <dialog id="gameDialog" class="magic-dialog">
     <div class="dialog-head">
       <span>Atrapa Estrellas Musicales</span>
-      <button type="button" id="closeGameBtn" style="background:rgba(255,255,255,0.28); border:none; color:#fff; width:40px; height:40px; border-radius:50%; font-size:1.4rem; cursor:pointer;" aria-label="Cerrar juego">×</button>
+      <button type="button" id="closeGameBtn"
+        style="background:rgba(255,255,255,0.28); border:none; color:#fff; width:40px; height:40px; border-radius:50%; font-size:1.4rem; cursor:pointer;"
+        aria-label="Cerrar juego">×</button>
     </div>
     <div class="dialog-body">
       <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:6px;">
         <span id="gameScoreLabel">Estrellas: 0 / 12</span>
         <span>¡Toca las estrellas y nubes!</span>
       </div>
-      <div class="rainbow-meter"><div class="rainbow-fill" id="rainbowFill"></div></div>
+      <div class="rainbow-meter">
+        <div class="rainbow-fill" id="rainbowFill"></div>
+      </div>
       <div class="game-arena" id="gameArena"></div>
       <div style="text-align:center;">
         <button type="button" id="btnRestartGame" class="toy-btn btn-green">Empezar de nuevo</button>
@@ -1716,28 +1912,38 @@
   <dialog id="parentsDialog" class="magic-dialog">
     <div class="dialog-head" style="background:linear-gradient(90deg, var(--sky-top), var(--royal-purple));">
       <span>Rincón de Papá y Mamá</span>
-      <button type="button" id="closeParentsBtn" style="background:rgba(255,255,255,0.28); border:none; color:#fff; width:40px; height:40px; border-radius:50%; font-size:1.4rem; cursor:pointer;" aria-label="Cerrar rincón de padres">×</button>
+      <button type="button" id="closeParentsBtn"
+        style="background:rgba(255,255,255,0.28); border:none; color:#fff; width:40px; height:40px; border-radius:50%; font-size:1.4rem; cursor:pointer;"
+        aria-label="Cerrar rincón de padres">×</button>
     </div>
     <div class="dialog-body">
       <div id="parentGate">
-        <p style="font-weight:600; font-size:1.1rem;">Para proteger la magia de los peques, responde esta suma sencilla:</p>
-        <p id="parentMathQ" style="font-family:var(--font-story); font-size:2rem; color:var(--candy-red); text-align:center; margin:10px 0;"></p>
+        <p style="font-weight:600; font-size:1.1rem;">Para proteger la magia de los peques, responde esta suma sencilla:
+        </p>
+        <p id="parentMathQ"
+          style="font-family:var(--font-story); font-size:2rem; color:var(--candy-red); text-align:center; margin:10px 0;">
+        </p>
         <div style="display:flex; gap:10px; justify-content:center;">
-          <input id="parentMathA" class="wood-input" style="max-width:140px; text-align:center;" type="number" inputmode="numeric">
+          <input id="parentMathA" class="wood-input" style="max-width:140px; text-align:center;" type="number"
+            inputmode="numeric">
           <button type="button" id="btnParentUnlock" class="toy-btn btn-green">Entrar</button>
         </div>
       </div>
 
       <div id="parentTools" style="display:none;">
         <p style="font-weight:600; margin-top:0;">
-          Genera una <strong>Carta de Respuesta Oficial</strong> de los Reyes Magos en PNG para imprimir y dejar junto a los regalos la mañana del 6 de enero.
+          Genera una <strong>Carta de Respuesta Oficial</strong> de los Reyes Magos en PNG para imprimir y dejar junto a
+          los regalos la mañana del 6 de enero.
         </p>
-        <label style="font-weight:700; display:block; margin-bottom:4px;" for="parentSecretMsg">Mensaje secreto de cariño de los Reyes:</label>
-        <textarea id="parentSecretMsg" class="wood-input" rows="3" placeholder="Ej: Estamos muy orgullosos de lo valiente que has sido este año y de cómo ayudas en casa. ¡Nunca pierdas tu sonrisa!"></textarea>
+        <label style="font-weight:700; display:block; margin-bottom:4px;" for="parentSecretMsg">Mensaje secreto de
+          cariño de los Reyes:</label>
+        <textarea id="parentSecretMsg" class="wood-input" rows="3"
+          placeholder="Ej: Estamos muy orgullosos de lo valiente que has sido este año y de cómo ayudas en casa. ¡Nunca pierdas tu sonrisa!"></textarea>
 
         <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; justify-content:center;">
           <button type="button" id="btnDownloadReplyPng" class="toy-btn btn-yellow">Descargar Respuesta PNG</button>
-          <button type="button" id="btnResetForSibling" class="toy-btn btn-berry">Nueva carta para otro hermanito</button>
+          <button type="button" id="btnResetForSibling" class="toy-btn btn-berry">Nueva carta para otro
+            hermanito</button>
         </div>
       </div>
     </div>
@@ -1777,7 +1983,7 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return structuredClone(defaultState);
           const parsed = JSON.parse(raw);
-          return { ...structuredClone(defaultState), ...parsed };
+          return {...structuredClone(defaultState), ...parsed};
         } catch {
           return structuredClone(defaultState);
         }
@@ -1825,10 +2031,10 @@
       }
 
       const SFX = {
-        chime() { playTone(880, 0.35, 'triangle', 0.13); playTone(1320, 0.4, 'sine', 0.08, 0.06); },
-        pop() { playTone(520, 0.12, 'sine', 0.14); playTone(760, 0.1, 'triangle', 0.08, 0.04); },
-        next() { playTone(523.25, 0.16, 'triangle', 0.12); playTone(659.25, 0.2, 'triangle', 0.12, 0.08); playTone(783.99, 0.26, 'sine', 0.12, 0.16); },
-        stamp() { playTone(150, 0.22, 'triangle', 0.22); playTone(260, 0.14, 'sine', 0.12, 0.03); },
+        chime() {playTone(880, 0.35, 'triangle', 0.13); playTone(1320, 0.4, 'sine', 0.08, 0.06);},
+        pop() {playTone(520, 0.12, 'sine', 0.14); playTone(760, 0.1, 'triangle', 0.08, 0.04);},
+        next() {playTone(523.25, 0.16, 'triangle', 0.12); playTone(659.25, 0.2, 'triangle', 0.12, 0.08); playTone(783.99, 0.26, 'sine', 0.12, 0.16);},
+        stamp() {playTone(150, 0.22, 'triangle', 0.22); playTone(260, 0.14, 'sine', 0.12, 0.03);},
         fanfare() {
           [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => {
             playTone(n, 0.38, 'triangle', 0.13, i * 0.11);
@@ -1847,7 +2053,7 @@
           u.pitch = 1.12;
           const voices = window.speechSynthesis.getVoices();
           const esVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es-es')) ||
-                          voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+            voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
           if (esVoice) u.voice = esVoice;
           window.speechSynthesis.speak(u);
         } catch {
@@ -1985,30 +2191,30 @@
 
       /* ================= DATOS DEL CUENTO ================= */
       const AGES = ['2', '3', '4', '5', '6', '7', '8', '9', '10+'];
-      const AGE_COLORS = ['#ff5c8a','#e63946','#f97316','#ffc300','#22a06b','#38bdf8','#3b82f6','#8b5cf6','#ec4899'];
+      const AGE_COLORS = ['#ff5c8a', '#e63946', '#f97316', '#ffc300', '#22a06b', '#38bdf8', '#3b82f6', '#8b5cf6', '#ec4899'];
 
       const PETS = [
-        { id: 'estrella', label: 'Estrella' },
-        { id: 'unicornio', label: 'Unicornio' },
-        { id: 'dino', label: 'Dinosaurio' },
-        { id: 'perrito', label: 'Perrito' },
-        { id: 'gatito', label: 'Gatito' },
-        { id: 'cohete', label: 'Cohete' },
-        { id: 'corazon', label: 'Corazón' },
-        { id: 'camello', label: 'Camello' }
+        {id: 'estrella', label: 'Estrella'},
+        {id: 'unicornio', label: 'Unicornio'},
+        {id: 'dino', label: 'Dinosaurio'},
+        {id: 'perrito', label: 'Perrito'},
+        {id: 'gatito', label: 'Gatito'},
+        {id: 'cohete', label: 'Cohete'},
+        {id: 'corazon', label: 'Corazón'},
+        {id: 'camello', label: 'Camello'}
       ];
 
       const KINGS = [
-        { id: 'todos', name: '¡Los Tres Juntos!', msg: (n) => `¡Hola ${n}! Qué ilusión nos hace recibir tu carta. ¡Ya vamos preparando los tres camellos!` },
-        { id: 'melchor', name: 'Melchor', msg: (n) => `¡Ho ho, hola ${n}! Me encanta tu sonrisa. ¡Llevaré tu carta bien guardada en mi capa roja!` },
-        { id: 'gaspar', name: 'Gaspar', msg: (n) => `¡Hola ${n}! Qué alegría tan grande. ¡Voy preparando el camello más veloz de Oriente!` },
-        { id: 'baltasar', name: 'Baltasar', msg: (n) => `¡Hola ${n}! Qué ilusión recibir tu carta. ¡Las estrellas brillan mucho para ti esta noche!` }
+        {id: 'todos', name: '¡Los Tres Juntos!', msg: (n) => `¡Hola ${n}! Qué ilusión nos hace recibir tu carta. ¡Ya vamos preparando los tres camellos!`},
+        {id: 'melchor', name: 'Melchor', msg: (n) => `¡Ho ho, hola ${n}! Me encanta tu sonrisa. ¡Llevaré tu carta bien guardada en mi capa roja!`},
+        {id: 'gaspar', name: 'Gaspar', msg: (n) => `¡Hola ${n}! Qué alegría tan grande. ¡Voy preparando el camello más veloz de Oriente!`},
+        {id: 'baltasar', name: 'Baltasar', msg: (n) => `¡Hola ${n}! Qué ilusión recibir tu carta. ¡Las estrellas brillan mucho para ti esta noche!`}
       ];
 
       const MEDALS = [
-        { id: 'estrella', title: '¡Súper Estrella!', desc: 'He intentado dar lo mejor de mí' },
-        { id: 'muybien', title: '¡Muy bien casi siempre!', desc: 'He aprendido un montón este año' },
-        { id: 'corazon', title: '¡Un poquito travieso/a pero con buen corazón!', desc: 'Y quiero seguir mejorando' }
+        {id: 'estrella', title: '¡Súper Estrella!', desc: 'He intentado dar lo mejor de mí'},
+        {id: 'muybien', title: '¡Muy bien casi siempre!', desc: 'He aprendido un montón este año'},
+        {id: 'corazon', title: '¡Un poquito travieso/a pero con buen corazón!', desc: 'Y quiero seguir mejorando'}
       ];
 
       const POWERS = [
@@ -2017,18 +2223,18 @@
       ];
 
       const TOY_CATALOG = [
-        { id: 'peluche', label: 'Peluche abrazable', st: 'perrito' },
-        { id: 'bloques', label: 'Bloques de construir', st: 'regalo' },
-        { id: 'bici', label: 'Bici o patinete', st: 'cohete' },
-        { id: 'cuentos', label: 'Cuentos', st: 'estrella' },
-        { id: 'disfraz', label: 'Disfraz', st: 'corona' },
-        { id: 'pinturas', label: 'Pinturas y plastilina', st: 'varita' },
-        { id: 'muneca', label: 'Muñeca o muñeco', st: 'corazon' },
-        { id: 'coches', label: 'Coches o tren', st: 'cohete' },
-        { id: 'pelota', label: 'Pelota', st: 'balon' },
-        { id: 'mesa', label: 'Juego de mesa', st: 'estrella' },
-        { id: 'musica', label: 'Instrumento musical', st: 'baston' },
-        { id: 'sorpresa', label: 'Sorpresa mágica', st: 'unicornio' }
+        {id: 'peluche', label: 'Peluche abrazable', st: 'perrito'},
+        {id: 'bloques', label: 'Bloques de construir', st: 'regalo'},
+        {id: 'bici', label: 'Bici o patinete', st: 'cohete'},
+        {id: 'cuentos', label: 'Cuentos', st: 'estrella'},
+        {id: 'disfraz', label: 'Disfraz', st: 'corona'},
+        {id: 'pinturas', label: 'Pinturas y plastilina', st: 'varita'},
+        {id: 'muneca', label: 'Muñeca o muñeco', st: 'corazon'},
+        {id: 'coches', label: 'Coches o tren', st: 'cohete'},
+        {id: 'pelota', label: 'Pelota', st: 'balon'},
+        {id: 'mesa', label: 'Juego de mesa', st: 'estrella'},
+        {id: 'musica', label: 'Instrumento musical', st: 'baston'},
+        {id: 'sorpresa', label: 'Sorpresa mágica', st: 'unicornio'}
       ];
 
       const HEART_QUICK = [
@@ -2039,36 +2245,36 @@
       ];
 
       const TREATS = [
-        { id: 'leche', label: 'Leche calentita' },
-        { id: 'galletas', label: 'Galletas o roscón' },
-        { id: 'zanahorias', label: 'Zanahorias crujientes' },
-        { id: 'agua', label: 'Agua fresca' },
-        { id: 'zapato', label: 'Zapatito brillante' },
-        { id: 'dibujo', label: 'Un dibujo mío' }
+        {id: 'leche', label: 'Leche calentita'},
+        {id: 'galletas', label: 'Galletas o roscón'},
+        {id: 'zanahorias', label: 'Zanahorias crujientes'},
+        {id: 'agua', label: 'Agua fresca'},
+        {id: 'zapato', label: 'Zapatito brillante'},
+        {id: 'dibujo', label: 'Un dibujo mío'}
       ];
 
       const THEMES = [
-        { id: 'pergamino', label: 'Pergamino Dorado', bg: '#ffefc7', color: '#462b14' },
-        { id: 'caramelo', label: 'Noche de Caramelo', bg: '#ff5c8a', color: '#fff' },
-        { id: 'nieve', label: 'Nieve y Cascabeles', bg: '#38bdf8', color: '#fff' },
-        { id: 'bosque', label: 'Bosque Encantado', bg: '#22a06b', color: '#fff' }
+        {id: 'pergamino', label: 'Pergamino Dorado', bg: '#ffefc7', color: '#462b14'},
+        {id: 'caramelo', label: 'Noche de Caramelo', bg: '#ff5c8a', color: '#fff'},
+        {id: 'nieve', label: 'Nieve y Cascabeles', bg: '#38bdf8', color: '#fff'},
+        {id: 'bosque', label: 'Bosque Encantado', bg: '#22a06b', color: '#fff'}
       ];
 
       const CRAYONS = [
-        { id: '#e63946', label: 'Rojo caramelo' },
-        { id: '#2563eb', label: 'Azul real' },
-        { id: '#e09f00', label: 'Dorado brillante' },
-        { id: '#22a06b', label: 'Verde esmeralda' },
-        { id: '#ff5c8a', label: 'Rosa fresa' },
-        { id: 'rainbow', label: 'Pincel Arcoíris mágico' }
+        {id: '#e63946', label: 'Rojo caramelo'},
+        {id: '#2563eb', label: 'Azul real'},
+        {id: '#e09f00', label: 'Dorado brillante'},
+        {id: '#22a06b', label: 'Verde esmeralda'},
+        {id: '#ff5c8a', label: 'Rosa fresa'},
+        {id: 'rainbow', label: 'Pincel Arcoíris mágico'}
       ];
 
       const STICKER_LIST = [
-        'estrella','corona','corazon','camello','regalo','copo','baston',
-        'luna','varita','cohete','dino','unicornio','perrito','gatito','balon'
+        'estrella', 'corona', 'corazon', 'camello', 'regalo', 'copo', 'baston',
+        'luna', 'varita', 'cohete', 'dino', 'unicornio', 'perrito', 'gatito', 'balon'
       ];
 
-      const TAG_COLORS = ['#e63946','#22a06b','#ff5c8a','#8b5cf6','#0284c7','#f97316'];
+      const TAG_COLORS = ['#e63946', '#22a06b', '#ff5c8a', '#8b5cf6', '#0284c7', '#f97316'];
 
       /* ================= TOAST ================= */
       let toastTimer = null;
@@ -2106,7 +2312,7 @@
         // Guirnalda musical
         const bar = document.getElementById('garlandBar');
         const notes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 880, 783.99, 659.25, 523.25];
-        const colors = ['#e63946','#ffc300','#22a06b','#38bdf8','#ff5c8a','#8b5cf6'];
+        const colors = ['#e63946', '#ffc300', '#22a06b', '#38bdf8', '#ff5c8a', '#8b5cf6'];
         notes.forEach((freq, i) => {
           const b = document.createElement('button');
           b.type = 'button';
@@ -2188,7 +2394,7 @@
         }
         if (step === 7) renderCertificate();
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({top: 0, behavior: 'smooth'});
         SFX.next();
       }
 
@@ -2654,7 +2860,7 @@
         try {
           state.signatureData = signCanvas.toDataURL('image/png');
           saveState();
-        } catch {}
+        } catch { }
       });
 
       document.getElementById('btnClearSign').addEventListener('click', () => {
@@ -2673,7 +2879,7 @@
       function launchConfetti(count = 60) {
         confCanvas.width = window.innerWidth;
         confCanvas.height = window.innerHeight;
-        const colors = ['#ffc300','#e63946','#22a06b','#38bdf8','#ff5c8a','#8b5cf6','#ffffff'];
+        const colors = ['#ffc300', '#e63946', '#22a06b', '#38bdf8', '#ff5c8a', '#8b5cf6', '#ffffff'];
         for (let i = 0; i < count; i++) {
           confParticles.push({
             x: window.innerWidth * (0.2 + Math.random() * 0.6),
@@ -2833,7 +3039,7 @@
 
         if (state.signatureData) {
           const img = new Image();
-          img.onload = () => { ctx.drawImage(img, 74, 940, 752, 200); finish(); };
+          img.onload = () => {ctx.drawImage(img, 74, 940, 752, 200); finish();};
           img.onerror = finish;
           img.src = state.signatureData;
         } else {
@@ -3049,8 +3255,8 @@
               SFX.chime();
             };
             rec.start();
-            showToast('Te escucho... ¡di tu deseo!');
-          } catch {}
+            showToast('aegaeg... ¡di tu deseo!');
+          } catch { }
         });
       }
 
@@ -3145,4 +3351,5 @@
     })();
   </script>
 </body>
+
 </html>
