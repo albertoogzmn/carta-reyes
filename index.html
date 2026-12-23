@@ -1,0 +1,3148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>El Taller Mágico de los Reyes Magos</title>
+
+  <!-- Google Fonts redondeadas, gorditas y de cuento -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Fredoka:wght@500;600;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sky-top: #1a2c6e;
+      --sky-mid: #2b6096;
+      --sky-horizon: #ffb84d;
+      --dune-light: #eb9448;
+      --dune-dark: #d87a35;
+      --parchment: #fff9eb;
+      --parchment-edge: #f3dfb8;
+      --ink: #3c2618;
+      --candy-red: #e63946;
+      --candy-red-dark: #a61e2a;
+      --emerald: #22a06b;
+      --emerald-dark: #146c47;
+      --star-yellow: #ffc300;
+      --star-yellow-dark: #c98a00;
+      --berry: #ff5c8a;
+      --berry-dark: #c4305c;
+      --sky-bright: #38bdf8;
+      --sky-bright-dark: #0284c7;
+      --royal-purple: #8b5cf6;
+      --royal-purple-dark: #6032c4;
+      --wood: #9c5a2b;
+      --wood-dark: #6b3b18;
+      --font-ui: 'Fredoka', 'Nunito', 'Comic Sans MS', system-ui, sans-serif;
+      --font-story: 'Bubblegum Sans', 'Fredoka', cursive, sans-serif;
+      --font-hand: 'Patrick Hand', 'Comic Sans MS', cursive, sans-serif;
+      --radius-lg: 28px;
+      --radius-md: 20px;
+      --shadow-card: 0 10px 0 rgba(26, 44, 110, 0.28), 0 18px 34px rgba(10, 18, 48, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: var(--font-ui);
+      color: var(--ink);
+      overflow-x: hidden;
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 52%, var(--sky-horizon) 82%, var(--dune-light) 100%);
+      background-attachment: fixed;
+    }
+
+    /* Fondo nocturno de cuento con estrellas */
+    #sky-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sky-star {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: auto;
+      cursor: pointer;
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+      transition: transform 0.2s ease;
+    }
+
+    .sky-star:hover {
+      transform: scale(1.6) rotate(25deg);
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.85); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    /* Dunas y caravana animada al pie */
+    .desert-floor {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: clamp(90px, 16vh, 145px);
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .caravan-track {
+      position: absolute;
+      bottom: clamp(22px, 5vh, 42px);
+      left: -260px;
+      width: 240px;
+      animation: caravanWalk 36s linear infinite;
+    }
+
+    @keyframes caravanWalk {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 540px)); }
+    }
+
+    /* Guirnalda superior musical */
+    .garland-wrap {
+      position: relative;
+      z-index: 20;
+      width: 100%;
+      overflow: hidden;
+      padding-top: 2px;
+      pointer-events: none;
+    }
+
+    .garland-bar {
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 10px;
+      position: relative;
+    }
+
+    .garland-wire {
+      position: absolute;
+      top: 6px;
+      left: -20px;
+      right: -20px;
+      height: 18px;
+      border-bottom: 4px solid #2c1e16;
+      border-radius: 0 0 50% 50%;
+    }
+
+    .bulb-btn {
+      pointer-events: auto;
+      background: none;
+      border: none;
+      padding: 0;
+      margin-top: 10px;
+      cursor: pointer;
+      transform-origin: top center;
+      animation: bulbSway var(--sway, 3.2s) ease-in-out infinite alternate;
+      transition: filter 0.15s, transform 0.15s;
+    }
+
+    .bulb-btn:hover, .bulb-btn:active {
+      filter: brightness(1.3) drop-shadow(0 0 12px #fff3a1);
+      transform: scale(1.2) rotate(8deg);
+    }
+
+    @keyframes bulbSway {
+      0% { transform: rotate(-6deg); }
+      100% { transform: rotate(6deg); }
+    }
+
+    /* Botón flotante de sonido */
+    .sound-fab {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 50;
+      min-height: 54px;
+      min-width: 54px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 3px solid #fff;
+      background: var(--star-yellow);
+      color: var(--ink);
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1rem;
+      box-shadow: 0 5px 0 var(--star-yellow-dark), 0 8px 18px rgba(0,0,0,0.25);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.12s, box-shadow 0.12s;
+    }
+
+    .sound-fab:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 var(--star-yellow-dark);
+    }
+
+    .sound-fab.muted {
+      background: #cbd5e1;
+      box-shadow: 0 5px 0 #64748b;
+    }
+
+    /* Contenedor principal */
+    .app-shell {
+      position: relative;
+      z-index: 10;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 8px 16px 140px;
+    }
+
+    /* Barra superior Camino de Estrellas */
+    .star-path-nav {
+      background: rgba(255, 249, 235, 0.96);
+      border: 4px solid #fff;
+      border-radius: 999px;
+      padding: 10px 18px;
+      margin: 6px auto 18px;
+      max-width: 780px;
+      box-shadow: 0 7px 0 var(--wood-dark), 0 12px 24px rgba(0,0,0,0.25);
+      display: none;
+    }
+
+    .star-path-nav.visible {
+      display: block;
+    }
+
+    .star-path-track {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 44px;
+    }
+
+    .star-path-line {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 50%;
+      height: 10px;
+      transform: translateY(-50%);
+      background: #f0dfc0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .star-path-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--berry), var(--star-yellow), var(--emerald));
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(.34,1.56,.64,1);
+    }
+
+    .path-camel {
+      position: absolute;
+      top: -6px;
+      left: 0%;
+      transform: translateX(-50%);
+      transition: left 0.5s cubic-bezier(.34,1.56,.64,1);
+      z-index: 4;
+      pointer-events: none;
+      filter: drop-shadow(0 3px 2px rgba(0,0,0,0.2));
+    }
+
+    .path-dot {
+      position: relative;
+      z-index: 2;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      background: #f3dfb8;
+      color: var(--wood);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #c9ae80;
+      transition: transform 0.2s, background 0.2s;
+    }
+
+    .path-dot.done {
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--emerald-dark);
+    }
+
+    .path-dot.active {
+      background: var(--star-yellow);
+      color: var(--ink);
+      transform: scale(1.22);
+      box-shadow: 0 4px 0 var(--star-yellow-dark);
+    }
+
+    /* Pantallas tipo página de cuento */
+    .screen {
+      display: none;
+      animation: pagePop 0.45s cubic-bezier(.22,1.25,.36,1) both;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes pagePop {
+      0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Tarjeta de cuento pergamino */
+    .story-card {
+      background: var(--parchment);
+      border: 5px solid #fff;
+      border-radius: var(--radius-lg);
+      padding: clamp(18px, 3.2vw, 34px);
+      box-shadow: var(--shadow-card);
+      position: relative;
+    }
+
+    .story-title {
+      font-family: var(--font-story);
+      font-size: clamp(2rem, 5vw, 3.1rem);
+      line-height: 1.05;
+      color: var(--candy-red);
+      text-align: center;
+      margin: 0 0 8px;
+      text-shadow: 0 3px 0 #ffe0b5;
+      letter-spacing: 0.5px;
+    }
+
+    .story-subtitle {
+      font-size: clamp(1.05rem, 2.4vw, 1.3rem);
+      color: #6b4423;
+      text-align: center;
+      margin: 0 0 18px;
+      font-weight: 600;
+    }
+
+    /* Botones 3D juguete de madera */
+    .toy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 58px;
+      padding: 12px 24px;
+      border: 3px solid #fff;
+      border-radius: 999px;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: clamp(1.05rem, 2.3vw, 1.25rem);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+      text-decoration: none;
+    }
+
+    .toy-btn:hover { filter: brightness(1.06); }
+    .toy-btn:active { transform: translateY(5px); }
+
+    .btn-red {
+      background: var(--candy-red);
+      color: #fff;
+      box-shadow: 0 6px 0 var(--candy-red-dark), 0 10px 18px rgba(0,0,0,0.2);
+    }
+    .btn-red:active { box-shadow: 0 1px 0 var(--candy-red-dark); }
+
+    .btn-green {
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 6px 0 var(--emerald-dark), 0 10px 18px rgba(0,0,0,0.2);
+    }
+    .btn-green:active { box-shadow: 0 1px 0 var(--emerald-dark); }
+
+    .btn-yellow {
+      background: var(--star-yellow);
+      color: var(--ink);
+      box-shadow: 0 6px 0 var(--star-yellow-dark), 0 10px 18px rgba(0,0,0,0.2);
+    }
+    .btn-yellow:active { box-shadow: 0 1px 0 var(--star-yellow-dark); }
+
+    .btn-berry {
+      background: var(--berry);
+      color: #fff;
+      box-shadow: 0 6px 0 var(--berry-dark), 0 10px 18px rgba(0,0,0,0.2);
+    }
+    .btn-berry:active { box-shadow: 0 1px 0 var(--berry-dark); }
+
+    .btn-sky {
+      background: var(--sky-bright);
+      color: #fff;
+      box-shadow: 0 6px 0 var(--sky-bright-dark), 0 10px 18px rgba(0,0,0,0.2);
+    }
+    .btn-sky:active { box-shadow: 0 1px 0 var(--sky-bright-dark); }
+
+    .btn-purple {
+      background: var(--royal-purple);
+      color: #fff;
+      box-shadow: 0 6px 0 var(--royal-purple-dark), 0 10px 18px rgba(0,0,0,0.2);
+    }
+    .btn-purple:active { box-shadow: 0 1px 0 var(--royal-purple-dark); }
+
+    .btn-pulse {
+      animation: btnPulse 1.9s ease-in-out infinite;
+    }
+
+    @keyframes btnPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.055); }
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+    }
+
+    .listen-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 3px solid #fff;
+      background: var(--sky-bright);
+      color: #fff;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 0 var(--sky-bright-dark);
+      cursor: pointer;
+    }
+    .listen-chip:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--sky-bright-dark);
+    }
+
+    /* Portada mágica */
+    .hero-stage {
+      text-align: center;
+      padding: 12px 10px 18px;
+    }
+
+    .hero-star-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      display: inline-block;
+      transition: transform 0.2s;
+      animation: floatGentle 3.2s ease-in-out infinite;
+    }
+    .hero-star-btn:hover { transform: scale(1.12) rotate(8deg); }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .hero-kings-row {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      gap: clamp(8px, 3vw, 28px);
+      margin: 8px auto 14px;
+      max-width: 680px;
+    }
+
+    .hero-king-bob {
+      animation: kingBob var(--b, 2.8s) ease-in-out infinite;
+      cursor: pointer;
+    }
+    @keyframes kingBob {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    .countdown-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff9eb;
+      color: var(--candy-red);
+      border: 4px solid var(--star-yellow);
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-weight: 700;
+      font-size: clamp(1rem, 2.5vw, 1.28rem);
+      box-shadow: 0 6px 0 var(--star-yellow-dark);
+      margin: 6px auto 18px;
+    }
+
+    .hero-title {
+      font-family: var(--font-story);
+      font-size: clamp(2.4rem, 7vw, 4.3rem);
+      line-height: 1.02;
+      color: #fff3b0;
+      text-shadow: 0 5px 0 #c4305c, 0 10px 22px rgba(0,0,0,0.45);
+      margin: 4px 0 8px;
+    }
+
+    .hero-sub {
+      color: #fff;
+      font-size: clamp(1.1rem, 2.7vw, 1.4rem);
+      font-weight: 600;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.45);
+      margin: 0 auto 20px;
+      max-width: 620px;
+    }
+
+    /* Paso 1: Paje y campo de nombre madera */
+    .helper-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .speech-bubble {
+      background: #fff;
+      border: 4px solid var(--star-yellow);
+      border-radius: 24px;
+      padding: 12px 18px;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+      max-width: 480px;
+      position: relative;
+      box-shadow: 0 5px 0 #e6b800;
+    }
+
+    .wood-input {
+      width: 100%;
+      font-family: var(--font-ui);
+      font-size: clamp(1.2rem, 3vw, 1.55rem);
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: 20px;
+      border: 4px solid #d49d62;
+      background: #fffdf6;
+      color: var(--ink);
+      box-shadow: inset 0 4px 0 rgba(156, 90, 43, 0.14);
+      outline: none;
+    }
+    .wood-input:focus {
+      border-color: var(--berry);
+      box-shadow: 0 0 0 4px rgba(255, 92, 138, 0.28);
+    }
+
+    .age-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .age-pill {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      font-family: var(--font-ui);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.22);
+      transition: transform 0.15s;
+    }
+    .age-pill.selected {
+      transform: scale(1.18) rotate(-4deg);
+      outline: 4px solid var(--star-yellow);
+    }
+
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .pet-card {
+      background: #fff;
+      border: 4px solid #f0dfc0;
+      border-radius: 22px;
+      padding: 10px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--ink);
+      box-shadow: 0 5px 0 #e0c89f;
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .pet-card.selected {
+      border-color: var(--berry);
+      background: #fff0f5;
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 7px 0 var(--berry-dark);
+    }
+
+    /* Paso 2: Tarjetas de los Reyes */
+    .kings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin: 14px 0;
+    }
+
+    .king-choice {
+      background: #fff;
+      border: 5px solid #f0dfc0;
+      border-radius: 26px;
+      padding: 16px 12px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+      color: var(--ink);
+      box-shadow: 0 7px 0 #ddc59d;
+      transition: transform 0.2s cubic-bezier(.34,1.56,.64,1), border-color 0.2s;
+    }
+    .king-choice strong {
+      font-family: var(--font-story);
+      font-size: 1.5rem;
+      color: var(--candy-red);
+    }
+    .king-choice.selected {
+      border-color: var(--star-yellow);
+      background: #fff9db;
+      transform: translateY(-6px) scale(1.04);
+      box-shadow: 0 10px 0 var(--star-yellow-dark);
+    }
+    .king-choice.selected svg {
+      animation: kingJump 0.6s ease;
+    }
+    @keyframes kingJump {
+      0%, 100% { transform: translateY(0); }
+      45% { transform: translateY(-14px) scale(1.08); }
+    }
+
+    /* Paso 3: Medallas y Superpoderes */
+    .medal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .medal-btn {
+      background: #fff;
+      border: 5px solid #f0dfc0;
+      border-radius: 26px;
+      padding: 16px 12px;
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1.12rem;
+      color: var(--ink);
+      box-shadow: 0 6px 0 #ddc59d;
+      transition: transform 0.16s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .medal-btn.selected {
+      border-color: var(--emerald);
+      background: #ebfff5;
+      transform: scale(1.04);
+      box-shadow: 0 7px 0 var(--emerald-dark);
+    }
+
+    .powers-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    .power-patch {
+      min-height: 52px;
+      padding: 10px 18px;
+      border-radius: 18px;
+      border: 3px dashed #d49d62;
+      background: #fff;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .power-patch.selected {
+      border-style: solid;
+      border-color: #fff;
+      background: var(--emerald);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--emerald-dark);
+      transform: rotate(-1.5deg) scale(1.05);
+    }
+
+    /* Paso 4: Taller de juguetes y Saco Mágico */
+    .sack-bar {
+      background: linear-gradient(135deg, #fff0f5, #fff9db);
+      border: 4px dashed var(--berry);
+      border-radius: 22px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+
+    .gift-tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      min-height: 46px;
+      align-items: center;
+    }
+
+    .gift-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+      animation: tagDrop 0.3s cubic-bezier(.34,1.56,.64,1);
+    }
+    @keyframes tagDrop {
+      0% { transform: scale(0.4) translateY(-16px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .gift-tag button {
+      background: rgba(255,255,255,0.28);
+      border: none;
+      color: #fff;
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    .toy-catalog {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 12px;
+      margin: 12px 0 18px;
+    }
+
+    .toy-item-btn {
+      background: #fff;
+      border: 4px solid #f0dfc0;
+      border-radius: 20px;
+      padding: 12px 8px;
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 5px 0 #dfc79e;
+      transition: transform 0.14s;
+    }
+    .toy-item-btn:hover { transform: translateY(-3px); }
+    .toy-item-btn.added {
+      background: #e6fffa;
+      border-color: var(--emerald);
+      box-shadow: 0 5px 0 var(--emerald-dark);
+    }
+
+    .heart-box {
+      background: linear-gradient(135deg, #ffe5ec, #fff0f5);
+      border: 4px solid var(--berry);
+      border-radius: 24px;
+      padding: 16px;
+      margin-top: 16px;
+    }
+
+    /* Paso 5: Meriendas para la noche del 5 */
+    .night-scene {
+      background: linear-gradient(180deg, #2b6096 0%, #3d405b 58%, #9c2f3b 58%, #b83b49 100%);
+      border: 5px solid #fff;
+      border-radius: 26px;
+      padding: 18px 14px;
+      min-height: 170px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      box-shadow: inset 0 -10px 0 rgba(0,0,0,0.18);
+    }
+
+    .treat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 12px;
+    }
+
+    .treat-btn {
+      background: #fff;
+      border: 4px solid #f0dfc0;
+      border-radius: 22px;
+      padding: 12px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      box-shadow: 0 5px 0 #dfc79e;
+    }
+    .treat-btn.selected {
+      background: #fff9db;
+      border-color: var(--star-yellow);
+      box-shadow: 0 6px 0 var(--star-yellow-dark);
+      transform: scale(1.04);
+    }
+
+    /* Paso 6: Carta A4, Temas, Firma y Pegatinas */
+    .theme-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .theme-pill {
+      min-height: 46px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 3px solid #fff;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+    }
+    .theme-pill.active {
+      outline: 4px solid var(--star-yellow);
+      transform: scale(1.06);
+    }
+
+    /* Hoja A4 de la Carta */
+    .letter-stage {
+      display: flex;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    .letter-sheet {
+      width: 100%;
+      max-width: 720px;
+      min-height: 820px;
+      border-radius: 26px;
+      padding: clamp(20px, 3.6vw, 38px);
+      position: relative;
+      overflow: hidden;
+      font-family: var(--font-hand);
+      font-size: clamp(1.22rem, 2.5vw, 1.48rem);
+      line-height: 1.42;
+      box-shadow: 0 14px 36px rgba(10, 18, 48, 0.35);
+      border: 8px solid #fff;
+    }
+
+    .letter-sheet.theme-pergamino {
+      background: linear-gradient(180deg, #fffaf0 0%, #ffefc7 100%);
+      color: #462b14;
+      border-color: #f4c45f;
+    }
+    .letter-sheet.theme-caramelo {
+      background: linear-gradient(180deg, #fff5f7 0%, #ffe0ec 100%);
+      color: #5b1d34;
+      border-color: #ff5c8a;
+    }
+    .letter-sheet.theme-nieve {
+      background: linear-gradient(180deg, #f2fbff 0%, #d8f3ff 100%);
+      color: #163b5c;
+      border-color: #38bdf8;
+    }
+    .letter-sheet.theme-bosque {
+      background: linear-gradient(180deg, #f4fff7 0%, #dcfbe6 100%);
+      color: #144d35;
+      border-color: #22a06b;
+    }
+
+    .letter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 4px dashed rgba(0,0,0,0.14);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .letter-heading {
+      font-family: var(--font-story);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      line-height: 1.05;
+      color: var(--candy-red);
+      margin: 0;
+    }
+
+    .letter-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 10px;
+    }
+
+    .letter-badge {
+      background: rgba(255,255,255,0.85);
+      border: 2px solid var(--emerald);
+      color: var(--emerald-dark);
+      font-family: var(--font-ui);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .letter-wishes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .letter-wish-card {
+      background: rgba(255,255,255,0.92);
+      border: 3px solid var(--star-yellow);
+      border-radius: 16px;
+      padding: 8px 12px;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .letter-heart-note {
+      background: rgba(255, 229, 236, 0.92);
+      border: 3px solid var(--berry);
+      border-radius: 18px;
+      padding: 10px 14px;
+      margin: 10px 0;
+    }
+
+    /* Pizarra mágica de firma */
+    .sign-pad-wrap {
+      margin-top: 14px;
+      border: 4px dashed rgba(0,0,0,0.22);
+      border-radius: 20px;
+      background: rgba(255,255,255,0.92);
+      padding: 8px;
+      position: relative;
+      z-index: 4;
+    }
+
+    #signatureCanvas {
+      width: 100%;
+      height: 150px;
+      display: block;
+      border-radius: 14px;
+      background: #ffffff;
+      touch-action: none;
+      cursor: crosshair;
+    }
+
+    .color-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .crayon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      cursor: pointer;
+      box-shadow: 0 3px 0 rgba(0,0,0,0.25);
+    }
+    .crayon-btn.active {
+      outline: 3px solid #1e293b;
+      transform: scale(1.16);
+    }
+
+    /* Pegatinas arrastrables sobre la carta */
+    .sticker-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .placed-sticker {
+      position: absolute;
+      pointer-events: auto;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      transform-origin: center;
+      filter: drop-shadow(0 4px 5px rgba(0,0,0,0.22));
+    }
+    .placed-sticker:active {
+      cursor: grabbing;
+    }
+    .placed-sticker .remove-st {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      background: var(--candy-red);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+
+    .sticker-tray {
+      background: rgba(255,255,255,0.88);
+      border: 4px solid #f0dfc0;
+      border-radius: 22px;
+      padding: 12px;
+      margin-top: 14px;
+    }
+
+    .sticker-tray-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 8px;
+    }
+
+    .sticker-pick {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      border: 3px solid #fff;
+      background: #fff9eb;
+      box-shadow: 0 4px 0 #dfc79e;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      padding: 6px;
+      transition: transform 0.14s;
+    }
+    .sticker-pick:hover { transform: scale(1.14) rotate(5deg); }
+
+    /* Animación teatral de envío al Buzón Real */
+    #sendOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: radial-gradient(circle at center, rgba(43, 96, 150, 0.94), rgba(26, 44, 110, 0.98));
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #fff;
+      padding: 20px;
+    }
+    #sendOverlay.active {
+      display: flex;
+    }
+
+    .flying-envelope {
+      position: relative;
+      transition: transform 1.4s cubic-bezier(.34,1.25,.5,1), opacity 1.4s ease;
+    }
+    .flying-envelope.fly {
+      transform: translate(18vw, -55vh) scale(0.28) rotate(22deg);
+      opacity: 0;
+    }
+
+    /* Certificado Oficial */
+    .cert-card {
+      background: linear-gradient(180deg, #fffdf4 0%, #ffefc2 100%);
+      border: 8px solid var(--star-yellow);
+      border-radius: 28px;
+      padding: clamp(20px, 4vw, 36px);
+      text-align: center;
+      position: relative;
+      box-shadow: 0 12px 0 var(--star-yellow-dark), 0 18px 34px rgba(0,0,0,0.3);
+    }
+
+    .cert-code {
+      display: inline-block;
+      background: var(--candy-red);
+      color: #fff;
+      font-family: var(--font-ui);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 3px solid #fff;
+      margin: 10px 0;
+    }
+
+    .map-bar {
+      background: linear-gradient(180deg, #38bdf8 0%, #bae6fd 58%, #f4b860 58%, #e0913d 100%);
+      border: 4px solid #fff;
+      border-radius: 22px;
+      padding: 22px 24px;
+      margin: 16px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-track {
+      height: 10px;
+      border-bottom: 5px dashed #fff;
+      position: relative;
+      margin: 18px 14px 8px;
+    }
+
+    .map-mover {
+      position: absolute;
+      top: -34px;
+      left: 38%;
+      animation: mapJourney 8s ease-in-out infinite alternate;
+    }
+    @keyframes mapJourney {
+      0% { left: 12%; }
+      100% { left: 72%; }
+    }
+
+    /* Confeti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Modales (Juego Atrapa Estrellas & Rincón de Papá y Mamá) */
+    dialog.magic-dialog {
+      border: 6px solid #fff;
+      border-radius: 30px;
+      padding: 0;
+      max-width: min(680px, 94vw);
+      width: 100%;
+      background: var(--parchment);
+      color: var(--ink);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+      overflow: hidden;
+    }
+    dialog.magic-dialog::backdrop {
+      background: rgba(16, 26, 66, 0.78);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-head {
+      background: linear-gradient(90deg, var(--berry), var(--star-yellow));
+      padding: 14px 20px;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-story);
+      font-size: 1.65rem;
+    }
+
+    .dialog-body {
+      padding: 18px 20px 22px;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    .game-arena {
+      position: relative;
+      height: 300px;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #1a2c6e 0%, #2b6096 68%, #ffb84d 100%);
+      border: 4px solid #fff;
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+
+    .rainbow-meter {
+      height: 22px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      border: 3px solid #fff;
+    }
+    .rainbow-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #e63946, #ffc300, #22a06b, #38bdf8, #8b5cf6, #ff5c8a);
+      transition: width 0.25s ease;
+    }
+
+    /* Toast amigable */
+    #magicToast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--candy-red);
+      color: #fff;
+      border: 3px solid #fff;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 6px 0 var(--candy-red-dark);
+      z-index: 110;
+      opacity: 0;
+      transition: all 0.28s cubic-bezier(.34,1.56,.64,1);
+      pointer-events: none;
+    }
+    #magicToast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Enlace discreto para Papá y Mamá */
+    .parents-link-wrap {
+      text-align: center;
+      margin-top: 22px;
+    }
+    .parents-link {
+      background: rgba(255,255,255,0.18);
+      border: 2px solid rgba(255,255,255,0.45);
+      color: #fff9eb;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Accesibilidad: menos movimiento */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* IMPRESIÓN LIMPIA EN A4 */
+    @media print {
+      @page {
+        size: A4;
+        margin: 10mm;
+      }
+      body {
+        background: #fff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #sky-layer, .desert-floor, .garland-wrap, .sound-fab, .star-path-nav,
+      .no-print, #sendOverlay, #confettiCanvas, #magicToast, dialog {
+        display: none !important;
+      }
+      .app-shell {
+        padding: 0 !important;
+        max-width: 100% !important;
+      }
+      body.print-letter .screen:not(#screen-6),
+      body.print-letter #screen-6 > .story-card > *:not(.letter-stage) {
+        display: none !important;
+      }
+      body.print-letter .story-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+      }
+      body.print-letter .letter-sheet {
+        max-width: 100% !important;
+        min-height: 270mm !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+      }
+      body.print-letter .remove-st {
+        display: none !important;
+      }
+      body.print-cert .screen:not(#screen-7) {
+        display: none !important;
+      }
+      body.print-cert .cert-card {
+        box-shadow: none !important;
+        margin: 0 auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Cielo nocturno interactivo -->
+  <div id="sky-layer" aria-hidden="true"></div>
+
+  <!-- Canvas de confeti -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Toast suave -->
+  <div id="magicToast" role="status" aria-live="polite"></div>
+
+  <!-- Botón grande flotante de sonido -->
+  <button id="soundToggleBtn" class="sound-fab no-print" type="button" aria-label="Activar o silenciar sonidos mágicos">
+    <span id="soundIcon">🔔</span>
+    <span id="soundLabel">Sonido</span>
+  </button>
+
+  <!-- Guirnalda musical superior -->
+  <div class="garland-wrap no-print" aria-label="Guirnalda de luces musicales">
+    <div class="garland-bar" id="garlandBar">
+      <div class="garland-wire" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Contenedor principal -->
+  <main class="app-shell">
+
+    <!-- Camino de Estrellas (Progreso) -->
+    <nav id="starPathNav" class="star-path-nav no-print" aria-label="Camino de estrellas de tu carta" role="progressbar" aria-valuemin="1" aria-valuemax="6" aria-valuenow="1">
+      <div class="star-path-track" id="starPathTrack">
+        <div class="star-path-line">
+          <div class="star-path-fill" id="starPathFill"></div>
+        </div>
+        <div class="path-camel" id="pathCamel" aria-hidden="true"></div>
+        <button class="path-dot" data-step="1" aria-label="Paso 1: Cómo te llamas">1</button>
+        <button class="path-dot" data-step="2" aria-label="Paso 2: Tu Rey favorito">2</button>
+        <button class="path-dot" data-step="3" aria-label="Paso 3: Cómo te has portado">3</button>
+        <button class="path-dot" data-step="4" aria-label="Paso 4: Tus deseos">4</button>
+        <button class="path-dot" data-step="5" aria-label="Paso 5: Noche del 5 de enero">5</button>
+        <button class="path-dot" data-step="6" aria-label="Paso 6: Tu carta y firma">6</button>
+      </div>
+    </nav>
+
+    <!-- ========== PANTALLA 0: PORTADA MÁGICA ========== -->
+    <section id="screen-0" class="screen active">
+      <div class="hero-stage">
+        <button type="button" id="heroStarBtn" class="hero-star-btn" aria-label="Toca la Estrella de Belén para hacer magia">
+          <span id="heroStarSlot"></span>
+        </button>
+
+        <h1 class="hero-title">El Taller Mágico de los Reyes Magos</h1>
+        <p class="hero-sub">Un cuento lleno de estrellas, dibujos y pegatinas para escribir tu carta a Melchor, Gaspar y Baltasar.</p>
+
+        <div id="countdownBanner" class="countdown-banner" aria-live="polite">
+          <span>✨</span>
+          <span id="countdownText">Calculando días mágicos...</span>
+        </div>
+
+        <div class="hero-kings-row" id="heroKingsRow"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:10px;">
+          <button type="button" id="btnStartStory" class="toy-btn btn-red btn-pulse" style="font-size:clamp(1.2rem,3vw,1.5rem); padding:16px 34px; min-height:68px;">
+            ¡EMPEZAR MI CARTA MÁGICA!
+          </button>
+          <button type="button" id="btnOpenGame" class="toy-btn btn-yellow">
+            Jugar: Atrapa Estrellas
+          </button>
+        </div>
+
+        <div class="parents-link-wrap">
+          <button type="button" id="btnOpenParents" class="parents-link">
+            Rincón de Papá y Mamá
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PASO 1: ¿CÓMO TE LLAMAS? ========== -->
+    <section id="screen-1" class="screen">
+      <article class="story-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+          <h2 class="story-title" style="margin:0;">1. ¿Cómo te llamas?</h2>
+          <button type="button" class="listen-chip" data-speak="¡Hola peque! Soy el Paje Real. Escribe tu nombre, dime cuántos años tienes y elige el amiguito que te acompañará en la carta.">
+            Escuchar
+          </button>
+        </div>
+
+        <div class="helper-row">
+          <div id="pajeSlot"></div>
+          <div class="speech-bubble">
+            ¡Hola, soy el Paje Real! Dime tu nombre para apuntarte con letras de oro en el Gran Libro de Oriente.
+          </div>
+        </div>
+
+        <fieldset style="border:none; padding:0; margin:0 0 18px;">
+          <legend style="font-weight:700; font-size:1.15rem; margin-bottom:6px; color:var(--wood-dark);">Tu nombre</legend>
+          <input id="inputName" class="wood-input" type="text" maxlength="28" placeholder="Escribe tu nombre aquí..." autocomplete="given-name">
+        </fieldset>
+
+        <fieldset style="border:none; padding:0; margin:0 0 18px;">
+          <legend style="font-weight:700; font-size:1.15rem; margin-bottom:6px; color:var(--wood-dark); text-align:center;">¿Cuántos años tienes?</legend>
+          <div class="age-grid" id="ageGrid"></div>
+        </fieldset>
+
+        <fieldset style="border:none; padding:0; margin:0 0 18px;">
+          <legend style="font-weight:700; font-size:1.15rem; margin-bottom:6px; color:var(--wood-dark); text-align:center;">Elige tu amiguito mágico</legend>
+          <div class="pet-grid" id="petGrid"></div>
+        </fieldset>
+
+        <fieldset style="border:none; padding:0; margin:0;">
+          <legend style="font-weight:700; font-size:1.05rem; margin-bottom:6px; color:var(--wood-dark);">¿Dónde vives? (para no perdernos con el trineo... ¡digo, con los camellos!)</legend>
+          <input id="inputCity" class="wood-input" type="text" maxlength="40" placeholder="Tu pueblo o ciudad (opcional)">
+        </fieldset>
+
+        <div class="nav-footer">
+          <button type="button" class="toy-btn btn-purple" data-goto="0">Portada</button>
+          <button type="button" class="toy-btn btn-green" data-goto="2">¡Siguiente!</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== PASO 2: ¿QUIÉN ES TU REY FAVORITO? ========== -->
+    <section id="screen-2" class="screen">
+      <article class="story-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+          <h2 class="story-title" style="margin:0;">2. ¿Quién es tu Rey favorito?</h2>
+          <button type="button" class="listen-chip" data-speak="Toca al Rey Mago al que quieres escribir tu carta: Melchor, Gaspar, Baltasar, o a los tres juntos.">
+            Escuchar
+          </button>
+        </div>
+        <p class="story-subtitle">Toca a tu favorito y escucha cómo te saluda</p>
+
+        <div class="kings-grid" id="kingsChoiceGrid"></div>
+
+        <div class="speech-bubble" id="kingGreetingBubble" style="margin:14px auto 0; text-align:center; max-width:600px;">
+          ¡Elige a un Rey Mago o a los tres juntos!
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="toy-btn btn-purple" data-goto="1">Atrás</button>
+          <button type="button" class="toy-btn btn-green" data-goto="3">¡Siguiente!</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== PASO 3: ¿CÓMO TE HAS PORTADO? ========== -->
+    <section id="screen-3" class="screen">
+      <article class="story-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+          <h2 class="story-title" style="margin:0;">3. ¿Cómo te has portado?</h2>
+          <button type="button" class="listen-chip" data-speak="Elige tu medalla de este año y toca los súper poderes que has tenido.">
+            Escuchar
+          </button>
+        </div>
+        <p class="story-subtitle">Todos los niños tienen un corazón enorme. ¡Elige tu medalla y tus súper poderes!</p>
+
+        <div class="medal-grid" id="medalGrid"></div>
+
+        <h3 style="text-align:center; font-family:var(--font-story); font-size:1.75rem; color:var(--royal-purple); margin:12px 0 10px;">
+          Mis Súper Poderes de este año
+        </h3>
+        <div class="powers-grid" id="powersGrid"></div>
+
+        <div class="nav-footer">
+          <button type="button" class="toy-btn btn-purple" data-goto="2">Atrás</button>
+          <button type="button" class="toy-btn btn-green" data-goto="4">¡Siguiente!</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== PASO 4: TUS DESEOS MÁGICOS ========== -->
+    <section id="screen-4" class="screen">
+      <article class="story-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+          <h2 class="story-title" style="margin:0;">4. Tus Deseos Mágicos</h2>
+          <button type="button" class="listen-chip" data-speak="Toca los juguetes que quieras guardar en el Saco Mágico de los Reyes, hasta seis deseos. También puedes escribir o decir tu deseo con tu voz.">
+            Escuchar
+          </button>
+        </div>
+
+        <div class="sack-bar">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <strong style="font-size:1.15rem; color:var(--berry-dark);">Saco Mágico de los Reyes</strong>
+            <span id="wishCountLabel" style="background:#fff; border:3px solid var(--star-yellow); border-radius:999px; padding:4px 12px; font-weight:700;">0 / 6 deseos</span>
+          </div>
+          <div class="gift-tags-wrap" id="giftTagsWrap">
+            <span style="color:#8b6d5c; font-weight:600;">Toca los juguetes de abajo para meterlos en el saco...</span>
+          </div>
+        </div>
+
+        <div class="toy-catalog" id="toyCatalog"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:10px;">
+          <input id="customWishInput" class="wood-input" style="flex:1; min-width:220px;" type="text" maxlength="46" placeholder="O escribe tu deseo especial...">
+          <button type="button" id="btnAddCustomWish" class="toy-btn btn-berry">Añadir</button>
+          <button type="button" id="btnVoiceWish" class="toy-btn btn-sky" style="display:none;" aria-label="Decir mi deseo con el micrófono">
+            Dilo con tu voz
+          </button>
+        </div>
+
+        <div class="heart-box">
+          <h3 style="font-family:var(--font-story); font-size:1.55rem; color:var(--berry-dark); margin:0 0 8px;">
+            Un deseo con amor para los demás
+          </h3>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;" id="heartQuickWrap"></div>
+          <input id="heartWishInput" class="wood-input" type="text" maxlength="80" placeholder="Escribe un deseo bonito para tu familia o el mundo...">
+        </div>
+
+        <div class="nav-footer">
+          <button type="button" class="toy-btn btn-purple" data-goto="3">Atrás</button>
+          <button type="button" class="toy-btn btn-green" data-goto="5">¡Siguiente!</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== PASO 5: LA NOCHE DEL 5 DE ENERO ========== -->
+    <section id="screen-5" class="screen">
+      <article class="story-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
+          <h2 class="story-title" style="margin:0;">5. La Noche del 5 de Enero</h2>
+          <button type="button" class="listen-chip" data-speak="Elige las cosas ricas que dejarás junto a tus zapatos para los Reyes Magos y sus camellos.">
+            Escuchar
+          </button>
+        </div>
+        <p class="story-subtitle">Toca lo que dejarás preparado sobre la alfombra navideña</p>
+
+        <div class="night-scene" id="nightScene" aria-live="polite">
+          <span style="color:#fff9eb; font-weight:700; font-size:1.15rem;">Toca abajo para llenar la alfombra mágica</span>
+        </div>
+
+        <div class="treat-grid" id="treatGrid"></div>
+
+        <div class="nav-footer">
+          <button type="button" class="toy-btn btn-purple" data-goto="4">Atrás</button>
+          <button type="button" class="toy-btn btn-yellow" data-goto="6">¡Ver mi Carta!</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== PASO 6: TU CARTA, PEGATINAS Y FIRMA ========== -->
+    <section id="screen-6" class="screen">
+      <article class="story-card">
+        <div class="no-print" style="text-align:center;">
+          <h2 class="story-title" style="margin-bottom:4px;">6. Tu Carta, Pegatinas y Firma</h2>
+          <p class="story-subtitle">Elige tu papel favorito, añade pegatinas arrastrándolas y firma con el dedo.</p>
+          <div class="theme-pills" id="themePills"></div>
+        </div>
+
+        <div class="letter-stage">
+          <div id="letterSheet" class="letter-sheet theme-pergamino">
+            <!-- Capa de pegatinas arrastrables -->
+            <div class="sticker-layer" id="stickerLayer"></div>
+
+            <div class="letter-header">
+              <div>
+                <h3 class="letter-heading" id="letterHeading">Queridos Reyes Magos</h3>
+                <div style="font-family:var(--font-ui); font-weight:700; font-size:0.95rem; opacity:0.8;" id="letterDateLine"></div>
+              </div>
+              <div id="letterKingPortrait" style="flex-shrink:0;"></div>
+            </div>
+
+            <p id="letterIntro" style="margin:6px 0 8px;"></p>
+
+            <div id="letterPowersWrap" class="letter-badges"></div>
+
+            <div style="font-family:var(--font-story); font-size:1.45rem; color:var(--candy-red); margin-top:8px;">
+              Mis deseos mágicos:
+            </div>
+            <div id="letterWishes" class="letter-wishes"></div>
+
+            <div id="letterHeartBox" class="letter-heart-note" style="display:none;"></div>
+
+            <div id="letterTreatsLine" style="margin:8px 0 6px; font-weight:700;"></div>
+
+            <div class="sign-pad-wrap">
+              <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:4px;">
+                <span style="font-family:var(--font-ui); font-weight:700; font-size:0.95rem; color:var(--wood-dark);">
+                  Mi firma o dibujo mágico:
+                </span>
+                <button type="button" id="btnClearSign" class="no-print" style="background:#f1f5f9; border:2px solid #cbd5e1; border-radius:999px; padding:4px 12px; font-family:var(--font-ui); font-weight:700; cursor:pointer;">
+                  Limpiar
+                </button>
+              </div>
+              <canvas id="signatureCanvas" width="600" height="150"></canvas>
+              <div class="color-tools no-print" id="colorTools"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bandeja de pegatinas -->
+        <div class="sticker-tray no-print">
+          <div style="text-align:center; font-weight:700; color:var(--royal-purple); font-size:1.05rem;">
+            Bandeja de Pegatinas (toca para poner y arrástrala sobre la carta)
+          </div>
+          <div class="sticker-tray-grid" id="stickerTrayGrid"></div>
+        </div>
+
+        <!-- Acciones -->
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:20px;">
+          <button type="button" id="btnReadLetter" class="toy-btn btn-sky">Escuchar mi carta</button>
+          <button type="button" id="btnPrintLetter" class="toy-btn btn-purple">Imprimir carta (A4)</button>
+          <button type="button" id="btnDownloadLetterPng" class="toy-btn btn-yellow">Guardar foto (PNG)</button>
+          <button type="button" id="btnSendLetter" class="toy-btn btn-red btn-pulse" style="font-size:1.25rem; padding:14px 30px;">
+            ¡SELLAR Y ENVIAR A ORIENTE!
+          </button>
+        </div>
+
+        <div class="nav-footer no-print">
+          <button type="button" class="toy-btn btn-purple" data-goto="5">Atrás</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- ========== PASO 7: CERTIFICADO OFICIAL ========== -->
+    <section id="screen-7" class="screen">
+      <article class="cert-card" id="certCard">
+        <div id="certMailboxSlot" style="margin-bottom:6px;"></div>
+        <h2 class="story-title" style="color:var(--emerald-dark); text-shadow:none;">
+          ¡TU CARTA YA VA CAMINO DE ORIENTE!
+        </h2>
+        <p style="font-size:1.25rem; font-weight:700; margin:6px 0;" id="certNameLine"></p>
+        <div class="cert-code" id="certCode">ORIENTE-2027-0000</div>
+        <p style="font-size:1.08rem; max-width:560px; margin:8px auto;" id="certDescLine"></p>
+
+        <div class="map-bar no-print">
+          <div style="display:flex; justify-content:space-between; font-weight:700; color:#fff; text-shadow:0 2px 4px rgba(0,0,0,0.35);">
+            <span>Oriente</span>
+            <span id="mapDestLabel">Tu casa</span>
+          </div>
+          <div class="map-track">
+            <div class="map-mover" id="mapCamelSlot"></div>
+          </div>
+        </div>
+
+        <div class="no-print" style="display:flex; flex-wrap:wrap; gap:12px; justify-content:center; margin-top:18px;">
+          <button type="button" id="btnPrintCert" class="toy-btn btn-purple">Imprimir Certificado</button>
+          <button type="button" id="btnDownloadCertPng" class="toy-btn btn-yellow">Descargar Certificado PNG</button>
+          <button type="button" class="toy-btn btn-sky" data-goto="6">Ver mi carta</button>
+          <button type="button" id="btnGameFromCert" class="toy-btn btn-berry">Atrapa Estrellas</button>
+          <button type="button" id="btnNewLetter" class="toy-btn btn-green">Escribir otra carta</button>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- Escena de Dunas y Caravana al pie -->
+  <div class="desert-floor no-print" aria-hidden="true">
+    <svg viewBox="0 0 1440 160" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%;">
+      <path d="M0,70 C240,120 420,20 720,75 C1020,130 1200,35 1440,65 L1440,160 L0,160 Z" fill="#eb9448"/>
+      <path d="M0,105 C320,65 560,140 880,95 C1140,60 1300,115 1440,95 L1440,160 L0,160 Z" fill="#d87a35"/>
+    </svg>
+    <div class="caravan-track" id="footerCaravan"></div>
+  </div>
+
+  <!-- Overlay teatral de envío al Buzón Real -->
+  <div id="sendOverlay" aria-live="polite">
+    <h2 id="sendStatusText" style="font-family:var(--font-story); font-size:clamp(1.8rem,5vw,3rem); margin:0 0 18px; color:#fff3b0;">
+      Estampando el Sello Real...
+    </h2>
+    <div id="flyingEnvelope" class="flying-envelope"></div>
+    <div id="sendMailboxSlot" style="margin-top:14px;"></div>
+  </div>
+
+  <!-- Modal Mini-juego: Atrapa Estrellas -->
+  <dialog id="gameDialog" class="magic-dialog">
+    <div class="dialog-head">
+      <span>Atrapa Estrellas Musicales</span>
+      <button type="button" id="closeGameBtn" style="background:rgba(255,255,255,0.28); border:none; color:#fff; width:40px; height:40px; border-radius:50%; font-size:1.4rem; cursor:pointer;" aria-label="Cerrar juego">×</button>
+    </div>
+    <div class="dialog-body">
+      <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:6px;">
+        <span id="gameScoreLabel">Estrellas: 0 / 12</span>
+        <span>¡Toca las estrellas y nubes!</span>
+      </div>
+      <div class="rainbow-meter"><div class="rainbow-fill" id="rainbowFill"></div></div>
+      <div class="game-arena" id="gameArena"></div>
+      <div style="text-align:center;">
+        <button type="button" id="btnRestartGame" class="toy-btn btn-green">Empezar de nuevo</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Modal Rincón de Papá y Mamá -->
+  <dialog id="parentsDialog" class="magic-dialog">
+    <div class="dialog-head" style="background:linear-gradient(90deg, var(--sky-top), var(--royal-purple));">
+      <span>Rincón de Papá y Mamá</span>
+      <button type="button" id="closeParentsBtn" style="background:rgba(255,255,255,0.28); border:none; color:#fff; width:40px; height:40px; border-radius:50%; font-size:1.4rem; cursor:pointer;" aria-label="Cerrar rincón de padres">×</button>
+    </div>
+    <div class="dialog-body">
+      <div id="parentGate">
+        <p style="font-weight:600; font-size:1.1rem;">Para proteger la magia de los peques, responde esta suma sencilla:</p>
+        <p id="parentMathQ" style="font-family:var(--font-story); font-size:2rem; color:var(--candy-red); text-align:center; margin:10px 0;"></p>
+        <div style="display:flex; gap:10px; justify-content:center;">
+          <input id="parentMathA" class="wood-input" style="max-width:140px; text-align:center;" type="number" inputmode="numeric">
+          <button type="button" id="btnParentUnlock" class="toy-btn btn-green">Entrar</button>
+        </div>
+      </div>
+
+      <div id="parentTools" style="display:none;">
+        <p style="font-weight:600; margin-top:0;">
+          Genera una <strong>Carta de Respuesta Oficial</strong> de los Reyes Magos en PNG para imprimir y dejar junto a los regalos la mañana del 6 de enero.
+        </p>
+        <label style="font-weight:700; display:block; margin-bottom:4px;" for="parentSecretMsg">Mensaje secreto de cariño de los Reyes:</label>
+        <textarea id="parentSecretMsg" class="wood-input" rows="3" placeholder="Ej: Estamos muy orgullosos de lo valiente que has sido este año y de cómo ayudas en casa. ¡Nunca pierdas tu sonrisa!"></textarea>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; justify-content:center;">
+          <button type="button" id="btnDownloadReplyPng" class="toy-btn btn-yellow">Descargar Respuesta PNG</button>
+          <button type="button" id="btnResetForSibling" class="toy-btn btn-berry">Nueva carta para otro hermanito</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ================= ESTADO Y PERSISTENCIA ================= */
+      const STORAGE_KEY = 'taller_reyes_magos_v2';
+      const defaultState = {
+        step: 0,
+        name: '',
+        age: '5',
+        pet: 'estrella',
+        city: '',
+        king: 'todos',
+        behavior: 'estrella',
+        powers: ['Dar muchos abrazos', 'Reírme mucho'],
+        wishes: [],
+        heartWish: '',
+        treats: ['leche', 'galletas', 'zanahorias', 'zapato'],
+        theme: 'pergamino',
+        signatureData: '',
+        stickers: [],
+        certCode: ''
+      };
+
+      let state = loadState();
+      let soundOn = true;
+      let audioCtx = null;
+      let parentExpected = 12;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return structuredClone(defaultState);
+          const parsed = JSON.parse(raw);
+          return { ...structuredClone(defaultState), ...parsed };
+        } catch {
+          return structuredClone(defaultState);
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          // Si localStorage está bloqueado, seguimos funcionando sin errores
+        }
+      }
+
+      /* ================= SONIDOS WEB AUDIO API ================= */
+      function ensureAudio() {
+        if (!soundOn) return null;
+        try {
+          if (!audioCtx) {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (!Ctx) return null;
+            audioCtx = new Ctx();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          return audioCtx;
+        } catch {
+          return null;
+        }
+      }
+
+      function playTone(freq, duration = 0.28, type = 'sine', vol = 0.14, delay = 0) {
+        const ctx = ensureAudio();
+        if (!ctx) return;
+        const t0 = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, t0);
+        gain.gain.setValueAtTime(0.0001, t0);
+        gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(t0);
+        osc.stop(t0 + duration + 0.02);
+      }
+
+      const SFX = {
+        chime() { playTone(880, 0.35, 'triangle', 0.13); playTone(1320, 0.4, 'sine', 0.08, 0.06); },
+        pop() { playTone(520, 0.12, 'sine', 0.14); playTone(760, 0.1, 'triangle', 0.08, 0.04); },
+        next() { playTone(523.25, 0.16, 'triangle', 0.12); playTone(659.25, 0.2, 'triangle', 0.12, 0.08); playTone(783.99, 0.26, 'sine', 0.12, 0.16); },
+        stamp() { playTone(150, 0.22, 'triangle', 0.22); playTone(260, 0.14, 'sine', 0.12, 0.03); },
+        fanfare() {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((n, i) => {
+            playTone(n, 0.38, 'triangle', 0.13, i * 0.11);
+          });
+        }
+      };
+
+      /* ================= VOZ EN ESPAÑOL (SPEECH) ================= */
+      function speak(text) {
+        if (!('speechSynthesis' in window) || !soundOn) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'es-ES';
+          u.rate = 0.96;
+          u.pitch = 1.12;
+          const voices = window.speechSynthesis.getVoices();
+          const esVoice = voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es-es')) ||
+                          voices.find(v => v.lang && v.lang.toLowerCase().startsWith('es'));
+          if (esVoice) u.voice = esVoice;
+          window.speechSynthesis.speak(u);
+        } catch {
+          // Silencioso si falla
+        }
+      }
+
+      /* ================= ILUSTRACIONES INLINE SVG ================= */
+      const SVG = {
+        starBelén(size = 112) {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
+            <g fill="#ffe066" opacity="0.55">
+              <polygon points="60,2 66,42 60,36 54,42"/>
+              <polygon points="60,118 66,78 60,84 54,78"/>
+              <polygon points="2,60 42,54 36,60 42,66"/>
+              <polygon points="118,60 78,54 84,60 78,66"/>
+            </g>
+            <path d="M60 12 L74 44 L108 48 L82 70 L90 104 L60 86 L30 104 L38 70 L12 48 L46 44 Z" fill="#ffc300" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+            <circle cx="48" cy="58" r="4" fill="#462b14"/>
+            <circle cx="72" cy="58" r="4" fill="#462b14"/>
+            <ellipse cx="42" cy="66" rx="5.5" ry="3.5" fill="#ff7aa2" opacity="0.8"/>
+            <ellipse cx="78" cy="66" rx="5.5" ry="3.5" fill="#ff7aa2" opacity="0.8"/>
+            <path d="M51 69 Q60 78 69 69" stroke="#462b14" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          </svg>`;
+        },
+        melchor(size = 110) {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M22 112 C22 76 98 76 98 112 Z" fill="#e63946" stroke="#fff" stroke-width="3"/>
+            <path d="M48 80 L60 112 L72 80 Z" fill="#fff"/>
+            <circle cx="60" cy="54" r="24" fill="#ffdbb5"/>
+            <path d="M35 56 C32 82 48 92 60 92 C72 92 88 82 85 56 C78 66 42 66 35 56 Z" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+            <circle cx="51" cy="52" r="3.2" fill="#3c2618"/>
+            <circle cx="69" cy="52" r="3.2" fill="#3c2618"/>
+            <ellipse cx="44" cy="59" rx="4.5" ry="3" fill="#ff8fab"/>
+            <ellipse cx="76" cy="59" rx="4.5" ry="3" fill="#ff8fab"/>
+            <path d="M53 63 Q60 70 67 63" stroke="#8a4b38" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M34 36 L40 16 L51 28 L60 12 L69 28 L80 16 L86 36 Z" fill="#ffc300" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="60" cy="24" r="3.5" fill="#e63946"/>
+          </svg>`;
+        },
+        gaspar(size = 110) {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M22 112 C22 76 98 76 98 112 Z" fill="#22a06b" stroke="#fff" stroke-width="3"/>
+            <path d="M50 80 L60 112 L70 80 Z" fill="#ffc300"/>
+            <circle cx="60" cy="54" r="24" fill="#f7c89c"/>
+            <path d="M36 52 C35 76 48 86 60 86 C72 86 85 76 84 52 C76 62 44 62 36 52 Z" fill="#8b5a2b"/>
+            <circle cx="51" cy="52" r="3.2" fill="#3c2618"/>
+            <circle cx="69" cy="52" r="3.2" fill="#3c2618"/>
+            <ellipse cx="44" cy="59" rx="4.5" ry="3" fill="#ff8fab"/>
+            <ellipse cx="76" cy="59" rx="4.5" ry="3" fill="#ff8fab"/>
+            <path d="M53 63 Q60 70 67 63" stroke="#5a2e16" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M32 36 C34 14 86 14 88 36 Z" fill="#ff5c8a" stroke="#fff" stroke-width="2.5"/>
+            <path d="M34 36 L44 20 L60 32 L76 20 L86 36 Z" fill="#ffc300"/>
+            <circle cx="60" cy="24" r="4" fill="#38bdf8"/>
+          </svg>`;
+        },
+        baltasar(size = 110) {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M22 112 C22 76 98 76 98 112 Z" fill="#2563eb" stroke="#fff" stroke-width="3"/>
+            <path d="M50 80 L60 112 L70 80 Z" fill="#ffc300"/>
+            <circle cx="60" cy="55" r="24" fill="#8d5524"/>
+            <circle cx="51" cy="53" r="3.2" fill="#1e1b18"/>
+            <circle cx="69" cy="53" r="3.2" fill="#1e1b18"/>
+            <ellipse cx="44" cy="60" rx="4.5" ry="3" fill="#d9777f" opacity="0.8"/>
+            <ellipse cx="76" cy="60" rx="4.5" ry="3" fill="#d9777f" opacity="0.8"/>
+            <path d="M51 64 Q60 73 69 64" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <path d="M30 38 C28 10 92 10 90 38 Z" fill="#8b5cf6" stroke="#fff" stroke-width="2.5"/>
+            <ellipse cx="60" cy="36" rx="30" ry="7" fill="#38bdf8"/>
+            <circle cx="60" cy="28" r="5" fill="#ffc300"/>
+            <path d="M60 22 C66 8 76 8 74 22 Z" fill="#ff5c8a"/>
+          </svg>`;
+        },
+        paje(size = 96) {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
+            <path d="M26 112 C26 76 94 76 94 112 Z" fill="#ff5c8a" stroke="#fff" stroke-width="3"/>
+            <circle cx="60" cy="54" r="23" fill="#ffdbb5"/>
+            <circle cx="51" cy="52" r="3.2" fill="#3c2618"/>
+            <circle cx="69" cy="52" r="3.2" fill="#3c2618"/>
+            <ellipse cx="44" cy="59" rx="4.5" ry="3" fill="#ff8fab"/>
+            <ellipse cx="76" cy="59" rx="4.5" ry="3" fill="#ff8fab"/>
+            <path d="M52 63 Q60 71 68 63" stroke="#8a4b38" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+            <path d="M34 38 C38 14 82 14 86 38 Z" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/>
+            <path d="M78 24 C90 12 96 18 86 30 Z" fill="#ffc300"/>
+            <rect x="78" y="74" width="22" height="30" rx="5" fill="#fff9eb" stroke="#d49d62" stroke-width="3"/>
+          </svg>`;
+        },
+        camel(color = '#e63946', size = 66) {
+          return `<svg width="${size}" height="${Math.round(size * 0.72)}" viewBox="0 0 100 72" aria-hidden="true">
+            <path d="M18 46 Q28 24 44 36 Q56 20 68 38 L78 24 Q84 18 90 24 Q94 30 86 34 L76 48 L76 66 L68 66 L68 52 L42 52 L42 66 L34 66 L34 52 L22 52 L22 66 L15 66 L15 48 Z" fill="#d49a52" stroke="#8c5a2b" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M35 34 Q50 22 64 36 L62 49 L36 49 Z" fill="${color}" stroke="#ffc300" stroke-width="2.5"/>
+            <circle cx="84" cy="26" r="2.2" fill="#3c2618"/>
+          </svg>`;
+        },
+        mailbox(size = 96) {
+          return `<svg width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
+            <rect x="28" y="34" width="64" height="72" rx="22" fill="#e63946" stroke="#fff" stroke-width="4"/>
+            <rect x="42" y="54" width="36" height="8" rx="4" fill="#3c2618"/>
+            <rect x="44" y="98" width="32" height="14" rx="5" fill="#a61e2a"/>
+            <path d="M38 34 L44 18 L52 28 L60 12 L68 28 L76 18 L82 34 Z" fill="#ffc300" stroke="#fff" stroke-width="2.5"/>
+            <circle cx="60" cy="79" r="10" fill="#ffc300" stroke="#fff" stroke-width="2"/>
+          </svg>`;
+        },
+        sticker(id, size = 40) {
+          const map = {
+            estrella: `<path d="M24 4 L30 17 L44 19 L34 29 L36 43 L24 36 L12 43 L14 29 L4 19 L18 17 Z" fill="#ffc300" stroke="#fff" stroke-width="2.5"/>`,
+            corona: `<path d="M6 34 L10 14 L20 24 L24 10 L28 24 L38 14 L42 34 Z" fill="#ffc300" stroke="#fff" stroke-width="2.5"/>`,
+            corazon: `<path d="M24 42 C8 30 6 16 15 12 C20 10 24 15 24 17 C24 15 28 10 33 12 C42 16 40 30 24 42 Z" fill="#ff5c8a" stroke="#fff" stroke-width="2.5"/>`,
+            regalo: `<rect x="8" y="18" width="32" height="24" rx="5" fill="#e63946" stroke="#fff" stroke-width="2"/><rect x="21" y="18" width="6" height="24" fill="#ffc300"/><rect x="8" y="27" width="32" height="6" fill="#ffc300"/><circle cx="19" cy="14" r="5" fill="#ffc300"/><circle cx="29" cy="14" r="5" fill="#ffc300"/>`,
+            copo: `<g stroke="#38bdf8" stroke-width="4" stroke-linecap="round"><line x1="24" y1="6" x2="24" y2="42"/><line x1="6" y1="24" x2="42" y2="24"/><line x1="11" y1="11" x2="37" y2="37"/><line x1="37" y1="11" x2="11" y2="37"/></g>`,
+            luna: `<path d="M32 8 A18 18 0 1 0 40 34 A14 14 0 1 1 32 8 Z" fill="#ffe066" stroke="#fff" stroke-width="2"/>`,
+            baston: `<path d="M28 40 L28 16 C28 8 16 8 16 16" stroke="#e63946" stroke-width="8" fill="none" stroke-linecap="round"/>`,
+            varita: `<line x1="10" y1="40" x2="30" y2="20" stroke="#8b5cf6" stroke-width="6" stroke-linecap="round"/><path d="M32 6 L35 14 L43 16 L36 21 L38 29 L31 24 L24 29 L26 21 L19 16 L27 14 Z" fill="#ffc300"/>`,
+            cohete: `<path d="M24 6 C34 16 34 30 30 36 L18 36 C14 30 14 16 24 6 Z" fill="#38bdf8" stroke="#fff" stroke-width="2"/><circle cx="24" cy="21" r="5" fill="#fff"/>`,
+            dino: `<circle cx="26" cy="22" r="14" fill="#22a06b" stroke="#fff" stroke-width="2"/><circle cx="22" cy="19" r="2.5" fill="#fff"/><circle cx="30" cy="19" r="2.5" fill="#fff"/><path d="M19 27 Q26 32 33 27" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,
+            unicornio: `<circle cx="24" cy="26" r="13" fill="#fff" stroke="#ff5c8a" stroke-width="3"/><polygon points="24,4 20,16 28,16" fill="#ffc300"/><circle cx="19" cy="24" r="2.5" fill="#3c2618"/><circle cx="29" cy="24" r="2.5" fill="#3c2618"/>`,
+            perrito: `<circle cx="24" cy="25" r="13" fill="#c68642" stroke="#fff" stroke-width="2"/><ellipse cx="11" cy="24" rx="5" ry="9" fill="#8d5524"/><ellipse cx="37" cy="24" rx="5" ry="9" fill="#8d5524"/><circle cx="19" cy="23" r="2.5" fill="#2b1b12"/><circle cx="29" cy="23" r="2.5" fill="#2b1b12"/><circle cx="24" cy="28" r="3" fill="#2b1b12"/>`,
+            gatito: `<polygon points="10,20 14,8 22,16" fill="#ff9f68"/><polygon points="38,20 34,8 26,16" fill="#ff9f68"/><circle cx="24" cy="26" r="13" fill="#ff9f68" stroke="#fff" stroke-width="2"/><circle cx="19" cy="24" r="2.4" fill="#2b1b12"/><circle cx="29" cy="24" r="2.4" fill="#2b1b12"/>`,
+            balon: `<circle cx="24" cy="24" r="16" fill="#fff" stroke="#3c2618" stroke-width="3"/><polygon points="24,15 31,21 28,30 20,30 17,21" fill="#3c2618"/>`,
+            camello: `<path d="M8 32 Q16 18 24 24 Q32 16 38 26 L42 16 L45 19 L40 32 L38 40 L33 40 L33 34 L16 34 L16 40 L11 40 Z" fill="#d49a52" stroke="#8c5a2b" stroke-width="1.8"/>`
+          };
+          return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${map[id] || map.estrella}</svg>`;
+        },
+        treat(id, size = 48) {
+          const map = {
+            leche: `<rect x="14" y="12" width="20" height="28" rx="4" fill="#e0f2fe" stroke="#fff" stroke-width="2.5"/><rect x="16" y="20" width="16" height="18" rx="2" fill="#fff"/>`,
+            galletas: `<circle cx="24" cy="24" r="15" fill="#d49a52" stroke="#9c5a2b" stroke-width="2.5"/><circle cx="18" cy="20" r="2.5" fill="#5a2e16"/><circle cx="29" cy="21" r="2.5" fill="#5a2e16"/><circle cx="23" cy="30" r="2.5" fill="#5a2e16"/>`,
+            zanahorias: `<path d="M12 38 L32 14 L38 20 Z" fill="#f97316" stroke="#c2410c" stroke-width="2"/><path d="M34 14 L38 6 M36 16 L44 10" stroke="#22a06b" stroke-width="3.5" stroke-linecap="round"/>`,
+            agua: `<path d="M12 16 L16 40 L32 40 L36 16 Z" fill="#38bdf8" stroke="#fff" stroke-width="2.5"/>`,
+            zapato: `<path d="M8 32 L40 32 C42 26 36 22 26 22 L20 12 L10 14 Z" fill="#8b5cf6" stroke="#fff" stroke-width="2.5"/>`,
+            dibujo: `<rect x="10" y="8" width="28" height="32" rx="4" fill="#fff9eb" stroke="#e63946" stroke-width="2.5"/><path d="M24 16 C18 12 16 20 24 26 C32 20 30 12 24 16 Z" fill="#ff5c8a"/>`
+          };
+          return `<svg width="${size}" height="${size}" viewBox="0 0 48 48" aria-hidden="true">${map[id] || map.galletas}</svg>`;
+        }
+      };
+
+      /* ================= DATOS DEL CUENTO ================= */
+      const AGES = ['2', '3', '4', '5', '6', '7', '8', '9', '10+'];
+      const AGE_COLORS = ['#ff5c8a','#e63946','#f97316','#ffc300','#22a06b','#38bdf8','#3b82f6','#8b5cf6','#ec4899'];
+
+      const PETS = [
+        { id: 'estrella', label: 'Estrella' },
+        { id: 'unicornio', label: 'Unicornio' },
+        { id: 'dino', label: 'Dinosaurio' },
+        { id: 'perrito', label: 'Perrito' },
+        { id: 'gatito', label: 'Gatito' },
+        { id: 'cohete', label: 'Cohete' },
+        { id: 'corazon', label: 'Corazón' },
+        { id: 'camello', label: 'Camello' }
+      ];
+
+      const KINGS = [
+        { id: 'todos', name: '¡Los Tres Juntos!', msg: (n) => `¡Hola ${n}! Qué ilusión nos hace recibir tu carta. ¡Ya vamos preparando los tres camellos!` },
+        { id: 'melchor', name: 'Melchor', msg: (n) => `¡Ho ho, hola ${n}! Me encanta tu sonrisa. ¡Llevaré tu carta bien guardada en mi capa roja!` },
+        { id: 'gaspar', name: 'Gaspar', msg: (n) => `¡Hola ${n}! Qué alegría tan grande. ¡Voy preparando el camello más veloz de Oriente!` },
+        { id: 'baltasar', name: 'Baltasar', msg: (n) => `¡Hola ${n}! Qué ilusión recibir tu carta. ¡Las estrellas brillan mucho para ti esta noche!` }
+      ];
+
+      const MEDALS = [
+        { id: 'estrella', title: '¡Súper Estrella!', desc: 'He intentado dar lo mejor de mí' },
+        { id: 'muybien', title: '¡Muy bien casi siempre!', desc: 'He aprendido un montón este año' },
+        { id: 'corazon', title: '¡Un poquito travieso/a pero con buen corazón!', desc: 'Y quiero seguir mejorando' }
+      ];
+
+      const POWERS = [
+        'Recoger juguetes', 'Dar muchos abrazos', 'Compartir', 'Ayudar en casa',
+        'Probar comida rica', 'Ir a dormir contento', 'Ser valiente', 'Reírme mucho', 'Cuidar amigos'
+      ];
+
+      const TOY_CATALOG = [
+        { id: 'peluche', label: 'Peluche abrazable', st: 'perrito' },
+        { id: 'bloques', label: 'Bloques de construir', st: 'regalo' },
+        { id: 'bici', label: 'Bici o patinete', st: 'cohete' },
+        { id: 'cuentos', label: 'Cuentos', st: 'estrella' },
+        { id: 'disfraz', label: 'Disfraz', st: 'corona' },
+        { id: 'pinturas', label: 'Pinturas y plastilina', st: 'varita' },
+        { id: 'muneca', label: 'Muñeca o muñeco', st: 'corazon' },
+        { id: 'coches', label: 'Coches o tren', st: 'cohete' },
+        { id: 'pelota', label: 'Pelota', st: 'balon' },
+        { id: 'mesa', label: 'Juego de mesa', st: 'estrella' },
+        { id: 'musica', label: 'Instrumento musical', st: 'baston' },
+        { id: 'sorpresa', label: 'Sorpresa mágica', st: 'unicornio' }
+      ];
+
+      const HEART_QUICK = [
+        'Salud y abrazos para mi familia',
+        'Que todos los niños tengan juguetes',
+        'Más tiempo jugando con mamá y papá',
+        'Cuidar a los animalitos'
+      ];
+
+      const TREATS = [
+        { id: 'leche', label: 'Leche calentita' },
+        { id: 'galletas', label: 'Galletas o roscón' },
+        { id: 'zanahorias', label: 'Zanahorias crujientes' },
+        { id: 'agua', label: 'Agua fresca' },
+        { id: 'zapato', label: 'Zapatito brillante' },
+        { id: 'dibujo', label: 'Un dibujo mío' }
+      ];
+
+      const THEMES = [
+        { id: 'pergamino', label: 'Pergamino Dorado', bg: '#ffefc7', color: '#462b14' },
+        { id: 'caramelo', label: 'Noche de Caramelo', bg: '#ff5c8a', color: '#fff' },
+        { id: 'nieve', label: 'Nieve y Cascabeles', bg: '#38bdf8', color: '#fff' },
+        { id: 'bosque', label: 'Bosque Encantado', bg: '#22a06b', color: '#fff' }
+      ];
+
+      const CRAYONS = [
+        { id: '#e63946', label: 'Rojo caramelo' },
+        { id: '#2563eb', label: 'Azul real' },
+        { id: '#e09f00', label: 'Dorado brillante' },
+        { id: '#22a06b', label: 'Verde esmeralda' },
+        { id: '#ff5c8a', label: 'Rosa fresa' },
+        { id: 'rainbow', label: 'Pincel Arcoíris mágico' }
+      ];
+
+      const STICKER_LIST = [
+        'estrella','corona','corazon','camello','regalo','copo','baston',
+        'luna','varita','cohete','dino','unicornio','perrito','gatito','balon'
+      ];
+
+      const TAG_COLORS = ['#e63946','#22a06b','#ff5c8a','#8b5cf6','#0284c7','#f97316'];
+
+      /* ================= TOAST ================= */
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = document.getElementById('magicToast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+      }
+
+      /* ================= INICIALIZACIÓN VISUAL ================= */
+      function initSkyAndGarland() {
+        const sky = document.getElementById('sky-layer');
+        for (let i = 0; i < 34; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sky-star';
+          btn.setAttribute('aria-label', 'Estrella brillante');
+          btn.style.background = 'none';
+          btn.style.border = 'none';
+          btn.style.padding = '0';
+          btn.style.left = `${(Math.random() * 96).toFixed(2)}%`;
+          btn.style.top = `${(Math.random() * 68).toFixed(2)}%`;
+          btn.style.setProperty('--dur', `${(2.2 + Math.random() * 3).toFixed(2)}s`);
+          btn.style.setProperty('--delay', `${(Math.random() * 3).toFixed(2)}s`);
+          btn.innerHTML = `<svg viewBox="0 0 24 24" width="14" height="14"><path d="M12 1 L15 9 L23 12 L15 15 L12 23 L9 15 L1 12 L9 9 Z" fill="#fff3b0"/></svg>`;
+          btn.addEventListener('click', () => {
+            SFX.chime();
+            launchConfetti(10);
+          });
+          sky.appendChild(btn);
+        }
+
+        // Guirnalda musical
+        const bar = document.getElementById('garlandBar');
+        const notes = [523.25, 587.33, 659.25, 783.99, 880, 1046.5, 880, 783.99, 659.25, 523.25];
+        const colors = ['#e63946','#ffc300','#22a06b','#38bdf8','#ff5c8a','#8b5cf6'];
+        notes.forEach((freq, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'bulb-btn';
+          b.setAttribute('aria-label', 'Bombilla musical de Navidad');
+          b.style.setProperty('--sway', `${2.6 + (i % 3) * 0.6}s`);
+          const col = colors[i % colors.length];
+          b.innerHTML = `<svg width="26" height="36" viewBox="0 0 26 36">
+            <rect x="8" y="0" width="10" height="8" rx="2" fill="#475569"/>
+            <ellipse cx="13" cy="21" rx="10" ry="12" fill="${col}" stroke="#fff" stroke-width="2"/>
+            <ellipse cx="10" cy="16" rx="3" ry="5" fill="#fff" opacity="0.45"/>
+          </svg>`;
+          b.addEventListener('click', () => playTone(freq, 0.35, 'triangle', 0.14));
+          bar.appendChild(b);
+        });
+
+        // Portada SVG
+        document.getElementById('heroStarSlot').innerHTML = SVG.starBelén(116);
+        document.getElementById('heroKingsRow').innerHTML =
+          `<div class="hero-king-bob" style="--b:2.6s">${SVG.melchor(106)}</div>
+           <div class="hero-king-bob" style="--b:3.1s">${SVG.gaspar(118)}</div>
+           <div class="hero-king-bob" style="--b:2.9s">${SVG.baltasar(106)}</div>`;
+        document.getElementById('pajeSlot').innerHTML = SVG.paje(96);
+        document.getElementById('pathCamel').innerHTML = SVG.camel('#e63946', 44);
+        document.getElementById('footerCaravan').innerHTML =
+          `${SVG.camel('#e63946', 72)}${SVG.camel('#22a06b', 72)}${SVG.camel('#8b5cf6', 72)}`;
+        document.getElementById('certMailboxSlot').innerHTML = SVG.mailbox(96);
+        document.getElementById('mapCamelSlot').innerHTML = SVG.camel('#ff5c8a', 52);
+        document.getElementById('sendMailboxSlot').innerHTML = SVG.mailbox(110);
+      }
+
+      /* ================= CUENTA ATRÁS 5 DE ENERO ================= */
+      function updateCountdown() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = now.getMonth();
+        const d = now.getDate();
+        const el = document.getElementById('countdownText');
+        if (m === 0 && d === 5) {
+          el.textContent = '¡Esta noche llegan los Reyes!';
+        } else if (m === 0 && d === 6) {
+          el.textContent = '¡Feliz Día de Reyes! ¡Corre a mirar tus zapatos!';
+        } else {
+          let target = new Date(y, 0, 5);
+          if (now >= new Date(y, 0, 6)) target = new Date(y + 1, 0, 5);
+          const diff = Math.ceil((target - new Date(y, m, d)) / 86400000);
+          el.textContent = diff === 1
+            ? '¡Solo falta 1 noche para los Reyes!'
+            : `Faltan ${diff} noches para que lleguen los Reyes`;
+        }
+      }
+
+      /* ================= NAVEGACIÓN ================= */
+      function goToStep(step) {
+        state.step = step;
+        saveState();
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(`screen-${step}`).classList.add('active');
+
+        const nav = document.getElementById('starPathNav');
+        if (step >= 1 && step <= 6) {
+          nav.classList.add('visible');
+          nav.setAttribute('aria-valuenow', String(step));
+          const pct = ((step - 1) / 5) * 100;
+          document.getElementById('starPathFill').style.width = `${pct}%`;
+          document.getElementById('pathCamel').style.left = `${pct}%`;
+          document.querySelectorAll('.path-dot').forEach(dot => {
+            const ds = Number(dot.dataset.step);
+            dot.classList.toggle('done', ds < step);
+            dot.classList.toggle('active', ds === step);
+          });
+        } else {
+          nav.classList.remove('visible');
+        }
+
+        if (step === 6) {
+          renderLetter();
+          resizeSignCanvasIfNeeded();
+        }
+        if (step === 7) renderCertificate();
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        SFX.next();
+      }
+
+      /* ================= RENDER DE CONTROLES ================= */
+      function renderAges() {
+        const grid = document.getElementById('ageGrid');
+        grid.innerHTML = '';
+        AGES.forEach((age, i) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `age-pill ${state.age === age ? 'selected' : ''}`;
+          btn.style.background = AGE_COLORS[i % AGE_COLORS.length];
+          btn.textContent = age;
+          btn.addEventListener('click', () => {
+            state.age = age;
+            saveState();
+            renderAges();
+            SFX.pop();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderPets() {
+        const grid = document.getElementById('petGrid');
+        grid.innerHTML = '';
+        PETS.forEach(p => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `pet-card ${state.pet === p.id ? 'selected' : ''}`;
+          btn.innerHTML = `${SVG.sticker(p.id, 46)}<span>${p.label}</span>`;
+          btn.addEventListener('click', () => {
+            state.pet = p.id;
+            saveState();
+            renderPets();
+            SFX.pop();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderKingsChoice() {
+        const grid = document.getElementById('kingsChoiceGrid');
+        grid.innerHTML = '';
+        const childName = state.name.trim() || 'peque';
+        KINGS.forEach(k => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `king-choice ${state.king === k.id ? 'selected' : ''}`;
+          const portrait = k.id === 'todos'
+            ? `<div style="display:flex; align-items:flex-end;">${SVG.melchor(56)}${SVG.gaspar(62)}${SVG.baltasar(56)}</div>`
+            : SVG[k.id](108);
+          btn.innerHTML = `${portrait}<strong>${k.name}</strong>`;
+          btn.addEventListener('click', () => {
+            state.king = k.id;
+            saveState();
+            renderKingsChoice();
+            const msg = k.msg(childName);
+            document.getElementById('kingGreetingBubble').textContent = msg;
+            SFX.chime();
+            launchConfetti(14);
+            speak(msg);
+          });
+          grid.appendChild(btn);
+        });
+        const sel = KINGS.find(k => k.id === state.king) || KINGS[0];
+        document.getElementById('kingGreetingBubble').textContent = sel.msg(childName);
+      }
+
+      function renderMedalsAndPowers() {
+        const mg = document.getElementById('medalGrid');
+        mg.innerHTML = '';
+        MEDALS.forEach(m => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `medal-btn ${state.behavior === m.id ? 'selected' : ''}`;
+          btn.innerHTML = `${SVG.sticker(m.id === 'corazon' ? 'corazon' : 'estrella', 48)}
+            <span>${m.title}</span>
+            <small style="font-weight:600; opacity:0.75;">${m.desc}</small>`;
+          btn.addEventListener('click', () => {
+            state.behavior = m.id;
+            saveState();
+            renderMedalsAndPowers();
+            SFX.pop();
+          });
+          mg.appendChild(btn);
+        });
+
+        const pg = document.getElementById('powersGrid');
+        pg.innerHTML = '';
+        POWERS.forEach(pw => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `power-patch ${state.powers.includes(pw) ? 'selected' : ''}`;
+          btn.textContent = pw;
+          btn.addEventListener('click', () => {
+            if (state.powers.includes(pw)) {
+              state.powers = state.powers.filter(x => x !== pw);
+            } else {
+              state.powers.push(pw);
+              SFX.chime();
+            }
+            saveState();
+            renderMedalsAndPowers();
+          });
+          pg.appendChild(btn);
+        });
+      }
+
+      function renderWishes() {
+        document.getElementById('wishCountLabel').textContent = `${state.wishes.length} / 6 deseos`;
+        const wrap = document.getElementById('giftTagsWrap');
+        wrap.innerHTML = '';
+        if (state.wishes.length === 0) {
+          const sp = document.createElement('span');
+          sp.style.color = '#8b6d5c';
+          sp.style.fontWeight = '600';
+          sp.textContent = 'Toca los juguetes de abajo para meterlos en el saco...';
+          wrap.appendChild(sp);
+        } else {
+          state.wishes.forEach((w, i) => {
+            const tag = document.createElement('span');
+            tag.className = 'gift-tag';
+            tag.style.background = TAG_COLORS[i % TAG_COLORS.length];
+            const txt = document.createElement('span');
+            txt.textContent = w;
+            const rm = document.createElement('button');
+            rm.type = 'button';
+            rm.setAttribute('aria-label', `Quitar ${w}`);
+            rm.textContent = '×';
+            rm.addEventListener('click', () => {
+              state.wishes.splice(i, 1);
+              saveState();
+              renderWishes();
+              SFX.pop();
+            });
+            tag.append(txt, rm);
+            wrap.appendChild(tag);
+          });
+        }
+
+        const cat = document.getElementById('toyCatalog');
+        cat.innerHTML = '';
+        TOY_CATALOG.forEach(item => {
+          const added = state.wishes.includes(item.label);
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `toy-item-btn ${added ? 'added' : ''}`;
+          btn.innerHTML = `${SVG.sticker(item.st, 42)}<span>${item.label}</span>`;
+          btn.addEventListener('click', () => {
+            if (added) {
+              state.wishes = state.wishes.filter(x => x !== item.label);
+              SFX.pop();
+            } else if (state.wishes.length >= 6) {
+              showToast('¡El saco ya está lleno con 6 deseos!');
+              return;
+            } else {
+              state.wishes.push(item.label);
+              SFX.chime();
+            }
+            saveState();
+            renderWishes();
+          });
+          cat.appendChild(btn);
+        });
+      }
+
+      function renderHeartQuick() {
+        const w = document.getElementById('heartQuickWrap');
+        w.innerHTML = '';
+        HEART_QUICK.forEach(q => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'power-patch';
+          b.textContent = q;
+          b.addEventListener('click', () => {
+            state.heartWish = q;
+            document.getElementById('heartWishInput').value = q;
+            saveState();
+            SFX.pop();
+          });
+          w.appendChild(b);
+        });
+      }
+
+      function renderTreats() {
+        const scene = document.getElementById('nightScene');
+        scene.innerHTML = '';
+        if (state.treats.length === 0) {
+          const sp = document.createElement('span');
+          sp.style.color = '#fff9eb';
+          sp.style.fontWeight = '700';
+          sp.textContent = 'Toca abajo para llenar la alfombra mágica';
+          scene.appendChild(sp);
+        } else {
+          state.treats.forEach(id => {
+            const box = document.createElement('div');
+            box.style.background = 'rgba(255,255,255,0.92)';
+            box.style.borderRadius = '20px';
+            box.style.padding = '10px';
+            box.style.border = '3px solid #ffc300';
+            box.innerHTML = SVG.treat(id, 52);
+            scene.appendChild(box);
+          });
+        }
+
+        const grid = document.getElementById('treatGrid');
+        grid.innerHTML = '';
+        TREATS.forEach(t => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `treat-btn ${state.treats.includes(t.id) ? 'selected' : ''}`;
+          btn.innerHTML = `${SVG.treat(t.id, 46)}<span>${t.label}</span>`;
+          btn.addEventListener('click', () => {
+            if (state.treats.includes(t.id)) {
+              state.treats = state.treats.filter(x => x !== t.id);
+            } else {
+              state.treats.push(t.id);
+              SFX.pop();
+            }
+            saveState();
+            renderTreats();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      /* ================= CARTA, TEMAS Y PEGATINAS ================= */
+      function renderThemes() {
+        const w = document.getElementById('themePills');
+        w.innerHTML = '';
+        THEMES.forEach(t => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `theme-pill ${state.theme === t.id ? 'active' : ''}`;
+          b.style.background = t.bg;
+          b.style.color = t.color;
+          b.textContent = t.label;
+          b.addEventListener('click', () => {
+            state.theme = t.id;
+            saveState();
+            renderThemes();
+            renderLetter();
+            SFX.pop();
+          });
+          w.appendChild(b);
+        });
+      }
+
+      function buildLetterText() {
+        const n = state.name.trim() || 'Peque';
+        const kingName = state.king === 'todos' ? 'Queridos Reyes Magos' : `Querido Rey ${KINGS.find(k => k.id === state.king).name}`;
+        const medal = MEDALS.find(m => m.id === state.behavior) || MEDALS[0];
+        const where = state.city.trim() ? ` desde ${state.city.trim()}` : '';
+        return {
+          heading: kingName,
+          intro: `Me llamo ${n}, tengo ${state.age} años y os escribo${where}. Este año me he portado: ${medal.title}.`,
+          treatsText: state.treats.length
+            ? `La noche del 5 de enero os dejaré: ${state.treats.map(id => TREATS.find(t => t.id === id)?.label).filter(Boolean).join(', ')}.`
+            : 'Os esperaré con mucha ilusión la noche del 5 de enero.'
+        };
+      }
+
+      function renderLetter() {
+        const sheet = document.getElementById('letterSheet');
+        sheet.className = `letter-sheet theme-${state.theme}`;
+        const txt = buildLetterText();
+        document.getElementById('letterHeading').textContent = txt.heading;
+        document.getElementById('letterDateLine').textContent = new Date().toLocaleDateString('es-ES', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        });
+        document.getElementById('letterKingPortrait').innerHTML =
+          state.king === 'todos' ? SVG.starBelén(68) : SVG[state.king](72);
+        document.getElementById('letterIntro').textContent = txt.intro;
+
+        const pw = document.getElementById('letterPowersWrap');
+        pw.innerHTML = '';
+        state.powers.forEach(p => {
+          const sp = document.createElement('span');
+          sp.className = 'letter-badge';
+          sp.textContent = `★ ${p}`;
+          pw.appendChild(sp);
+        });
+
+        const ww = document.getElementById('letterWishes');
+        ww.innerHTML = '';
+        const list = state.wishes.length ? state.wishes : ['Una sorpresa elegida por vosotros'];
+        list.forEach(w => {
+          const c = document.createElement('div');
+          c.className = 'letter-wish-card';
+          c.innerHTML = `${SVG.sticker('regalo', 26)}`;
+          const sp = document.createElement('span');
+          sp.textContent = w;
+          c.appendChild(sp);
+          ww.appendChild(c);
+        });
+
+        const hb = document.getElementById('letterHeartBox');
+        if (state.heartWish.trim()) {
+          hb.style.display = 'block';
+          hb.textContent = `Mi deseo con amor para los demás: ${state.heartWish.trim()}`;
+        } else {
+          hb.style.display = 'none';
+        }
+
+        document.getElementById('letterTreatsLine').textContent = txt.treatsText;
+        renderPlacedStickers();
+      }
+
+      function renderStickerTray() {
+        const grid = document.getElementById('stickerTrayGrid');
+        grid.innerHTML = '';
+        STICKER_LIST.forEach(id => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sticker-pick';
+          btn.setAttribute('aria-label', `Añadir pegatina ${id}`);
+          btn.innerHTML = SVG.sticker(id, 40);
+          btn.addEventListener('click', () => {
+            state.stickers.push({
+              uid: Date.now() + Math.random(),
+              id,
+              x: 20 + Math.random() * 55,
+              y: 18 + Math.random() * 50,
+              rot: Math.round((Math.random() - 0.5) * 26)
+            });
+            saveState();
+            renderPlacedStickers();
+            SFX.pop();
+          });
+          grid.appendChild(btn);
+        });
+      }
+
+      function renderPlacedStickers() {
+        const layer = document.getElementById('stickerLayer');
+        layer.innerHTML = '';
+        state.stickers.forEach((st, idx) => {
+          const el = document.createElement('div');
+          el.className = 'placed-sticker';
+          el.style.left = `${st.x}%`;
+          el.style.top = `${st.y}%`;
+          el.style.transform = `translate(-50%, -50%) rotate(${st.rot}deg)`;
+          el.innerHTML = SVG.sticker(st.id, 54);
+
+          const rm = document.createElement('button');
+          rm.type = 'button';
+          rm.className = 'remove-st';
+          rm.textContent = '×';
+          rm.setAttribute('aria-label', 'Quitar pegatina');
+          rm.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.stickers.splice(idx, 1);
+            saveState();
+            renderPlacedStickers();
+          });
+          el.appendChild(rm);
+
+          // Pointer drag fluido
+          let dragging = false;
+          el.addEventListener('pointerdown', (e) => {
+            if (e.target === rm) return;
+            dragging = true;
+            el.setPointerCapture(e.pointerId);
+          });
+          el.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            const rect = layer.getBoundingClientRect();
+            const nx = Math.max(6, Math.min(94, ((e.clientX - rect.left) / rect.width) * 100));
+            const ny = Math.max(6, Math.min(94, ((e.clientY - rect.top) / rect.height) * 100));
+            st.x = nx;
+            st.y = ny;
+            el.style.left = `${nx}%`;
+            el.style.top = `${ny}%`;
+          });
+          el.addEventListener('pointerup', () => {
+            if (dragging) {
+              dragging = false;
+              saveState();
+            }
+          });
+          layer.appendChild(el);
+        });
+      }
+
+      /* ================= PIZARRA MÁGICA DE FIRMA ================= */
+      const signCanvas = document.getElementById('signatureCanvas');
+      const signCtx = signCanvas.getContext('2d');
+      let currentColor = '#e63946';
+      let hue = 0;
+      let drawing = false;
+
+      function initCrayons() {
+        const w = document.getElementById('colorTools');
+        w.innerHTML = '';
+        CRAYONS.forEach((c, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `crayon-btn ${i === 0 ? 'active' : ''}`;
+          b.setAttribute('aria-label', c.label);
+          b.style.background = c.id === 'rainbow'
+            ? 'conic-gradient(#e63946,#ffc300,#22a06b,#38bdf8,#8b5cf6,#ff5c8a,#e63946)'
+            : c.id;
+          b.addEventListener('click', () => {
+            currentColor = c.id;
+            w.querySelectorAll('.crayon-btn').forEach(x => x.classList.remove('active'));
+            b.classList.add('active');
+            SFX.pop();
+          });
+          w.appendChild(b);
+        });
+      }
+
+      function restoreSignature() {
+        if (!state.signatureData) return;
+        const img = new Image();
+        img.onload = () => signCtx.drawImage(img, 0, 0, signCanvas.width, signCanvas.height);
+        img.src = state.signatureData;
+      }
+
+      function resizeSignCanvasIfNeeded() {
+        if (!state.signatureData) {
+          signCtx.fillStyle = '#ffffff';
+          signCtx.fillRect(0, 0, signCanvas.width, signCanvas.height);
+        }
+      }
+
+      function getCanvasPt(e) {
+        const r = signCanvas.getBoundingClientRect();
+        return {
+          x: ((e.clientX - r.left) / r.width) * signCanvas.width,
+          y: ((e.clientY - r.top) / r.height) * signCanvas.height
+        };
+      }
+
+      signCanvas.addEventListener('pointerdown', (e) => {
+        drawing = true;
+        signCanvas.setPointerCapture(e.pointerId);
+        const pt = getCanvasPt(e);
+        signCtx.beginPath();
+        signCtx.moveTo(pt.x, pt.y);
+      });
+      signCanvas.addEventListener('pointermove', (e) => {
+        if (!drawing) return;
+        const pt = getCanvasPt(e);
+        signCtx.lineWidth = 6;
+        signCtx.lineCap = 'round';
+        signCtx.lineJoin = 'round';
+        if (currentColor === 'rainbow') {
+          hue = (hue + 8) % 360;
+          signCtx.strokeStyle = `hsl(${hue}, 90%, 52%)`;
+        } else {
+          signCtx.strokeStyle = currentColor;
+        }
+        signCtx.lineTo(pt.x, pt.y);
+        signCtx.stroke();
+        signCtx.beginPath();
+        signCtx.moveTo(pt.x, pt.y);
+      });
+      signCanvas.addEventListener('pointerup', () => {
+        if (!drawing) return;
+        drawing = false;
+        try {
+          state.signatureData = signCanvas.toDataURL('image/png');
+          saveState();
+        } catch {}
+      });
+
+      document.getElementById('btnClearSign').addEventListener('click', () => {
+        signCtx.clearRect(0, 0, signCanvas.width, signCanvas.height);
+        state.signatureData = '';
+        saveState();
+        SFX.pop();
+      });
+
+      /* ================= CONFETI ================= */
+      const confCanvas = document.getElementById('confettiCanvas');
+      const confCtx = confCanvas.getContext('2d');
+      let confParticles = [];
+      let confRaf = null;
+
+      function launchConfetti(count = 60) {
+        confCanvas.width = window.innerWidth;
+        confCanvas.height = window.innerHeight;
+        const colors = ['#ffc300','#e63946','#22a06b','#38bdf8','#ff5c8a','#8b5cf6','#ffffff'];
+        for (let i = 0; i < count; i++) {
+          confParticles.push({
+            x: window.innerWidth * (0.2 + Math.random() * 0.6),
+            y: window.innerHeight * 0.28,
+            vx: (Math.random() - 0.5) * 14,
+            vy: -4 - Math.random() * 10,
+            g: 0.28,
+            size: 6 + Math.random() * 7,
+            color: colors[i % colors.length],
+            life: 85 + Math.random() * 35
+          });
+        }
+        if (!confRaf) tickConfetti();
+      }
+
+      function tickConfetti() {
+        confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+        confParticles = confParticles.filter(p => p.life > 0);
+        confParticles.forEach(p => {
+          p.vy += p.g;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.life -= 1;
+          confCtx.fillStyle = p.color;
+          confCtx.fillRect(p.x, p.y, p.size, p.size * 0.7);
+        });
+        if (confParticles.length > 0) {
+          confRaf = requestAnimationFrame(tickConfetti);
+        } else {
+          confRaf = null;
+          confCtx.clearRect(0, 0, confCanvas.width, confCanvas.height);
+        }
+      }
+
+      /* ================= ENVÍO TEATRAL Y CERTIFICADO ================= */
+      function generateCertCode() {
+        const y = new Date().getFullYear() + 1;
+        const code = Math.floor(1000 + Math.random() * 9000);
+        return `ORIENTE-${y}-${code}`;
+      }
+
+      function sendLetterMagic() {
+        if (!state.certCode) {
+          state.certCode = generateCertCode();
+          saveState();
+        }
+        const ov = document.getElementById('sendOverlay');
+        const txt = document.getElementById('sendStatusText');
+        const env = document.getElementById('flyingEnvelope');
+        env.classList.remove('fly');
+        env.innerHTML = `<svg width="170" height="120" viewBox="0 0 170 120">
+          <rect x="6" y="10" width="158" height="100" rx="16" fill="#fff9eb" stroke="#ffc300" stroke-width="6"/>
+          <path d="M12 18 L85 70 L158 18" fill="none" stroke="#d49d62" stroke-width="5"/>
+          <circle cx="85" cy="68" r="18" fill="#e63946" stroke="#fff" stroke-width="3"/>
+          <text x="85" y="74" text-anchor="middle" fill="#ffc300" font-size="18" font-weight="bold">★</text>
+        </svg>`;
+        ov.classList.add('active');
+        txt.textContent = 'Estampando el Sello Real...';
+        SFX.stamp();
+
+        setTimeout(() => {
+          txt.textContent = '¡Volando hacia Oriente!';
+          env.classList.add('fly');
+          SFX.fanfare();
+          launchConfetti(110);
+        }, 900);
+
+        setTimeout(() => {
+          ov.classList.remove('active');
+          goToStep(7);
+        }, 2400);
+      }
+
+      function renderCertificate() {
+        const n = state.name.trim() || 'Peque';
+        document.getElementById('certNameLine').textContent = `Carta oficial de ${n} (${state.age} años)`;
+        document.getElementById('certCode').textContent = state.certCode || generateCertCode();
+        document.getElementById('certDescLine').textContent =
+          '¡Los Pajes Reales han recibido tu carta y la están guardando con muchísimo cariño para Melchor, Gaspar y Baltasar!';
+        document.getElementById('mapDestLabel').textContent = state.city.trim() || 'Tu casa';
+      }
+
+      /* ================= EXPORTACIÓN NATIVA PNG (CANVAS) ================= */
+      function downloadDataUrl(dataUrl, filename) {
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+
+      function downloadLetterPng() {
+        const c = document.createElement('canvas');
+        c.width = 900;
+        c.height = 1260;
+        const ctx = c.getContext('2d');
+        const bgMap = {
+          pergamino: ['#fffaf0', '#ffefc7', '#f4c45f', '#462b14'],
+          caramelo: ['#fff5f7', '#ffe0ec', '#ff5c8a', '#5b1d34'],
+          nieve: ['#f2fbff', '#d8f3ff', '#38bdf8', '#163b5c'],
+          bosque: ['#f4fff7', '#dcfbe6', '#22a06b', '#144d35']
+        };
+        const [c1, c2, border, ink] = bgMap[state.theme] || bgMap.pergamino;
+        const g = ctx.createLinearGradient(0, 0, 0, c.height);
+        g.addColorStop(0, c1);
+        g.addColorStop(1, c2);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 24;
+        ctx.strokeRect(20, 20, c.width - 40, c.height - 40);
+
+        const txt = buildLetterText();
+        ctx.fillStyle = '#e63946';
+        ctx.font = 'bold 58px sans-serif';
+        ctx.fillText(txt.heading, 64, 120);
+
+        ctx.fillStyle = ink;
+        ctx.font = '32px sans-serif';
+        wrapCanvasText(ctx, txt.intro, 64, 200, 772, 46);
+
+        ctx.fillStyle = '#e63946';
+        ctx.font = 'bold 38px sans-serif';
+        ctx.fillText('Mis deseos mágicos:', 64, 380);
+
+        ctx.fillStyle = ink;
+        ctx.font = '30px sans-serif';
+        const list = state.wishes.length ? state.wishes : ['Una sorpresa elegida por vosotros'];
+        let y = 435;
+        list.forEach(w => {
+          ctx.fillText(`★ ${w}`, 80, y);
+          y += 50;
+        });
+
+        if (state.heartWish.trim()) {
+          ctx.fillStyle = '#c4305c';
+          ctx.font = 'bold 28px sans-serif';
+          wrapCanvasText(ctx, `Deseo con amor: ${state.heartWish.trim()}`, 64, y + 30, 772, 40);
+          y += 100;
+        }
+
+        ctx.fillStyle = ink;
+        ctx.font = '26px sans-serif';
+        wrapCanvasText(ctx, txt.treatsText, 64, y + 40, 772, 38);
+
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(64, 930, 772, 220);
+        ctx.strokeStyle = border;
+        ctx.lineWidth = 6;
+        ctx.strokeRect(64, 930, 772, 220);
+
+        const finish = () => {
+          downloadDataUrl(c.toDataURL('image/png'), `carta-reyes-${(state.name || 'peque').toLowerCase()}.png`);
+          showToast('¡Carta guardada como foto!');
+        };
+
+        if (state.signatureData) {
+          const img = new Image();
+          img.onload = () => { ctx.drawImage(img, 74, 940, 752, 200); finish(); };
+          img.onerror = finish;
+          img.src = state.signatureData;
+        } else {
+          finish();
+        }
+      }
+
+      function downloadCertPng() {
+        const c = document.createElement('canvas');
+        c.width = 1000;
+        c.height = 680;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 0, c.height);
+        g.addColorStop(0, '#fffdf4');
+        g.addColorStop(1, '#ffefc2');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#ffc300';
+        ctx.lineWidth = 22;
+        ctx.strokeRect(18, 18, c.width - 36, c.height - 36);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#146c47';
+        ctx.font = 'bold 46px sans-serif';
+        ctx.fillText('CERTIFICADO DEL BUZÓN REAL', 500, 130);
+
+        ctx.fillStyle = '#3c2618';
+        ctx.font = '32px sans-serif';
+        ctx.fillText(`¡La carta de ${state.name.trim() || 'Peque'} ya va camino de Oriente!`, 500, 240);
+
+        ctx.fillStyle = '#e63946';
+        ctx.fillRect(280, 300, 440, 86);
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 40px sans-serif';
+        ctx.fillText(state.certCode || generateCertCode(), 500, 356);
+
+        ctx.fillStyle = '#6b4423';
+        ctx.font = '26px sans-serif';
+        ctx.fillText('Melchor, Gaspar y Baltasar la leerán con mucha ilusión.', 500, 470);
+        downloadDataUrl(c.toDataURL('image/png'), 'certificado-buzon-real.png');
+        showToast('¡Certificado guardado como foto!');
+      }
+
+      function downloadParentsReplyPng() {
+        const c = document.createElement('canvas');
+        c.width = 900;
+        c.height = 1200;
+        const ctx = c.getContext('2d');
+        const g = ctx.createLinearGradient(0, 0, 0, c.height);
+        g.addColorStop(0, '#fffaf0');
+        g.addColorStop(1, '#ffe6b3');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.strokeStyle = '#e63946';
+        ctx.lineWidth = 22;
+        ctx.strokeRect(20, 20, c.width - 40, c.height - 40);
+
+        ctx.fillStyle = '#e63946';
+        ctx.font = 'bold 52px sans-serif';
+        ctx.fillText('Respuesta de los Reyes Magos', 64, 130);
+
+        const n = state.name.trim() || 'Peque';
+        const secret = document.getElementById('parentSecretMsg').value.trim() ||
+          'Estamos muy orgullosos de tu gran corazón y de tu sonrisa mágica.';
+        ctx.fillStyle = '#3c2618';
+        ctx.font = '34px sans-serif';
+        wrapCanvasText(ctx, `¡Hola ${n}!`, 64, 240, 772, 48);
+        wrapCanvasText(ctx, `Hemos recibido tu carta y nos ha hecho muchísima ilusión leer tus deseos y ver tus súper poderes.`, 64, 320, 772, 48);
+        wrapCanvasText(ctx, secret, 64, 520, 772, 50);
+        wrapCanvasText(ctx, `Sigue brillando como una estrella durante todo el año.`, 64, 820, 772, 48);
+
+        ctx.fillStyle = '#146c47';
+        ctx.font = 'bold 42px sans-serif';
+        ctx.fillText('Con mucho cariño, Melchor, Gaspar y Baltasar', 64, 1020);
+        downloadDataUrl(c.toDataURL('image/png'), `respuesta-reyes-${n.toLowerCase()}.png`);
+        showToast('¡Carta de respuesta descargada!');
+      }
+
+      function wrapCanvasText(ctx, text, x, y, maxW, lineH) {
+        const words = text.split(' ');
+        let line = '';
+        for (let i = 0; i < words.length; i++) {
+          const test = line + words[i] + ' ';
+          if (ctx.measureText(test).width > maxW && i > 0) {
+            ctx.fillText(line, x, y);
+            line = words[i] + ' ';
+            y += lineH;
+          } else {
+            line = test;
+          }
+        }
+        ctx.fillText(line, x, y);
+      }
+
+      /* ================= MINI-JUEGO: ATRAPA ESTRELLAS ================= */
+      const gameDialog = document.getElementById('gameDialog');
+      const gameArena = document.getElementById('gameArena');
+      let gameScore = 0;
+      let gameTimer = null;
+      const SCALE = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+
+      function startGame() {
+        gameScore = 0;
+        updateGameUi();
+        gameArena.innerHTML = '';
+        clearInterval(gameTimer);
+        spawnGameStar();
+        gameTimer = setInterval(spawnGameStar, 1050);
+      }
+
+      function updateGameUi() {
+        document.getElementById('gameScoreLabel').textContent = `Estrellas: ${gameScore} / 12`;
+        document.getElementById('rainbowFill').style.width = `${Math.min(100, (gameScore / 12) * 100)}%`;
+      }
+
+      function spawnGameStar() {
+        if (!gameDialog.open) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.style.position = 'absolute';
+        b.style.background = 'none';
+        b.style.border = 'none';
+        b.style.cursor = 'pointer';
+        b.style.left = `${8 + Math.random() * 78}%`;
+        b.style.top = `${10 + Math.random() * 72}%`;
+        b.style.transition = 'transform 0.2s, opacity 0.2s';
+        b.innerHTML = SVG.sticker(Math.random() > 0.2 ? 'estrella' : 'luna', 56);
+        b.addEventListener('click', () => {
+          playTone(SCALE[gameScore % SCALE.length], 0.3, 'triangle', 0.14);
+          gameScore += 1;
+          updateGameUi();
+          b.style.transform = 'scale(1.6)';
+          b.style.opacity = '0';
+          setTimeout(() => b.remove(), 180);
+          if (gameScore === 12) {
+            clearInterval(gameTimer);
+            SFX.fanfare();
+            launchConfetti(80);
+            showToast('¡Lo lograste! ¡Llenaste el arcoíris mágico!');
+          }
+        });
+        gameArena.appendChild(b);
+        setTimeout(() => b.remove(), 2100);
+      }
+
+      /* ================= EVENTOS ================= */
+      document.getElementById('soundToggleBtn').addEventListener('click', () => {
+        soundOn = !soundOn;
+        const btn = document.getElementById('soundToggleBtn');
+        btn.classList.toggle('muted', !soundOn);
+        document.getElementById('soundIcon').textContent = soundOn ? '🔔' : '🔕';
+        document.getElementById('soundLabel').textContent = soundOn ? 'Sonido' : 'Silencio';
+        if (soundOn) SFX.chime();
+      });
+
+      document.getElementById('heroStarBtn').addEventListener('click', () => {
+        SFX.chime();
+        launchConfetti(28);
+        showToast('¡Has pedido un deseo a la Estrella de Belén!');
+      });
+
+      document.getElementById('btnStartStory').addEventListener('click', () => goToStep(1));
+      document.querySelectorAll('[data-goto]').forEach(btn => {
+        btn.addEventListener('click', () => goToStep(Number(btn.dataset.goto)));
+      });
+      document.querySelectorAll('.path-dot').forEach(dot => {
+        dot.addEventListener('click', () => goToStep(Number(dot.dataset.step)));
+      });
+      document.querySelectorAll('[data-speak]').forEach(btn => {
+        btn.addEventListener('click', () => speak(btn.dataset.speak));
+      });
+
+      document.getElementById('inputName').addEventListener('input', (e) => {
+        state.name = e.target.value;
+        saveState();
+      });
+      document.getElementById('inputCity').addEventListener('input', (e) => {
+        state.city = e.target.value;
+        saveState();
+      });
+      document.getElementById('heartWishInput').addEventListener('input', (e) => {
+        state.heartWish = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('btnAddCustomWish').addEventListener('click', () => {
+        const inp = document.getElementById('customWishInput');
+        const val = inp.value.trim();
+        if (!val) return;
+        if (state.wishes.length >= 6) {
+          showToast('¡El saco ya tiene 6 deseos!');
+          return;
+        }
+        state.wishes.push(val);
+        inp.value = '';
+        saveState();
+        renderWishes();
+        SFX.chime();
+      });
+
+      // Reconocimiento de voz opcional
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (SpeechRec) {
+        const vBtn = document.getElementById('btnVoiceWish');
+        vBtn.style.display = 'inline-flex';
+        vBtn.addEventListener('click', () => {
+          try {
+            const rec = new SpeechRec();
+            rec.lang = 'es-ES';
+            rec.onresult = (ev) => {
+              const transcript = ev.results[0][0].transcript;
+              document.getElementById('customWishInput').value = transcript;
+              SFX.chime();
+            };
+            rec.start();
+            showToast('Te escucho... ¡di tu deseo!');
+          } catch {}
+        });
+      }
+
+      document.getElementById('btnReadLetter').addEventListener('click', () => {
+        const t = buildLetterText();
+        speak(`${t.heading}. ${t.intro}. Mis deseos son: ${state.wishes.join(', ')}. ${t.treatsText}`);
+      });
+
+      document.getElementById('btnPrintLetter').addEventListener('click', () => {
+        document.body.classList.remove('print-cert');
+        document.body.classList.add('print-letter');
+        window.print();
+      });
+      document.getElementById('btnPrintCert').addEventListener('click', () => {
+        document.body.classList.remove('print-letter');
+        document.body.classList.add('print-cert');
+        window.print();
+      });
+
+      document.getElementById('btnDownloadLetterPng').addEventListener('click', downloadLetterPng);
+      document.getElementById('btnDownloadCertPng').addEventListener('click', downloadCertPng);
+      document.getElementById('btnSendLetter').addEventListener('click', sendLetterMagic);
+      document.getElementById('btnNewLetter').addEventListener('click', () => {
+        state = structuredClone(defaultState);
+        saveState();
+        location.reload();
+      });
+
+      // Modal juego
+      document.getElementById('btnOpenGame').addEventListener('click', () => {
+        gameDialog.showModal();
+        startGame();
+      });
+      document.getElementById('btnGameFromCert').addEventListener('click', () => {
+        gameDialog.showModal();
+        startGame();
+      });
+      document.getElementById('closeGameBtn').addEventListener('click', () => {
+        clearInterval(gameTimer);
+        gameDialog.close();
+      });
+      document.getElementById('btnRestartGame').addEventListener('click', startGame);
+
+      // Modal padres
+      const parentsDialog = document.getElementById('parentsDialog');
+      document.getElementById('btnOpenParents').addEventListener('click', () => {
+        const a = 4 + Math.floor(Math.random() * 6);
+        const b = 3 + Math.floor(Math.random() * 6);
+        parentExpected = a + b;
+        document.getElementById('parentMathQ').textContent = `${a} + ${b} = ?`;
+        document.getElementById('parentMathA').value = '';
+        document.getElementById('parentGate').style.display = 'block';
+        document.getElementById('parentTools').style.display = 'none';
+        parentsDialog.showModal();
+      });
+      document.getElementById('closeParentsBtn').addEventListener('click', () => parentsDialog.close());
+      document.getElementById('btnParentUnlock').addEventListener('click', () => {
+        if (Number(document.getElementById('parentMathA').value) === parentExpected) {
+          document.getElementById('parentGate').style.display = 'none';
+          document.getElementById('parentTools').style.display = 'block';
+        } else {
+          showToast('Ups, inténtalo otra vez');
+        }
+      });
+      document.getElementById('btnDownloadReplyPng').addEventListener('click', downloadParentsReplyPng);
+      document.getElementById('btnResetForSibling').addEventListener('click', () => {
+        state = structuredClone(defaultState);
+        saveState();
+        location.reload();
+      });
+
+      /* ================= ARRANQUE ================= */
+      initSkyAndGarland();
+      updateCountdown();
+      document.getElementById('inputName').value = state.name;
+      document.getElementById('inputCity').value = state.city;
+      document.getElementById('heartWishInput').value = state.heartWish;
+      renderAges();
+      renderPets();
+      renderKingsChoice();
+      renderMedalsAndPowers();
+      renderWishes();
+      renderHeartQuick();
+      renderTreats();
+      renderThemes();
+      renderStickerTray();
+      initCrayons();
+      restoreSignature();
+      if (state.step > 0 && state.step <= 7) {
+        goToStep(state.step);
+      }
+    })();
+  </script>
+</body>
+</html>
